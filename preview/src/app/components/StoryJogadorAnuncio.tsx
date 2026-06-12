@@ -19,6 +19,17 @@ const nomeStyle: React.CSSProperties = {
   width: "100%",
 };
 
+const numeroStyle: React.CSSProperties = {
+  fontFamily: "'Anton', sans-serif",
+  fontSize: "clamp(120px, 32%, 260px)",
+  lineHeight: 0.85,
+  letterSpacing: "-0.04em",
+  color: KIT.branco,
+  WebkitTextStroke: `clamp(2px, 0.6vw, 5px) ${KIT.verde}`,
+  paintOrder: "stroke fill",
+  userSelect: "none",
+};
+
 export function StoryJogadorAnuncio({ numero, nome, foto }: StoryJogadorAnuncioProps) {
   return (
     <div
@@ -33,89 +44,106 @@ export function StoryJogadorAnuncio({ numero, nome, foto }: StoryJogadorAnuncioP
         flexDirection: "column",
       }}
     >
-      {/* Número discreto atrás da foto */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: "18%",
-          left: 0,
-          right: 0,
-          display: "flex",
-          justifyContent: "center",
-          zIndex: 0,
-          pointerEvents: "none",
-          opacity: 0.14,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "'Anton', sans-serif",
-            fontSize: "clamp(100px, 28%, 220px)",
-            lineHeight: 0.85,
-            letterSpacing: "-0.04em",
-            color: KIT.verde,
-            userSelect: "none",
-          }}
-        >
-          {numero}
-        </span>
-      </div>
-
-      {/* Foto — elemento principal */}
+      {/* Área central: número atrás + foto */}
       <div
         style={{
           flex: 1,
           position: "relative",
-          zIndex: 2,
           display: "flex",
-          alignItems: "stretch",
+          alignItems: "center",
           justifyContent: "center",
           minHeight: 0,
-          padding: foto ? "0" : "8% 6% 0",
+          padding: "2% 4% 0",
         }}
       >
-        {foto ? (
-          <img
-            src={foto}
-            alt={nome}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 18%",
-              filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.1))",
-            }}
-          />
-        ) : (
-          <div
-            style={{
-              width: "100%",
-              flex: 1,
-              borderRadius: "8px",
-              border: `2px dashed ${KIT.verde}`,
-              background: "rgba(4, 106, 56, 0.06)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span
+        {/* Número atrás — mais pequeno que o original */}
+        <div
+          style={{
+            position: "absolute",
+            top: "10%",
+            left: 0,
+            right: 0,
+            display: "flex",
+            justifyContent: "center",
+            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        >
+          <span style={numeroStyle}>{numero}</span>
+        </div>
+
+        {/* Faixa verde — detalhe camisola */}
+        <div
+          style={{
+            position: "absolute",
+            top: "46%",
+            left: 0,
+            right: 0,
+            height: "clamp(32px, 5.5%, 48px)",
+            background: KIT.verde,
+            borderTop: `2px solid ${KIT.preto}`,
+            borderBottom: `2px solid ${KIT.preto}`,
+            zIndex: 1,
+          }}
+        />
+
+        {/* Foto centrada como no exemplo */}
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100%",
+            height: "100%",
+          }}
+        >
+          {foto ? (
+            <img
+              src={foto}
+              alt={nome}
               style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: "clamp(10px, 2.2%, 14px)",
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                color: KIT.verde,
-                textTransform: "uppercase",
-                textAlign: "center",
-                padding: "0 12px",
-                lineHeight: 1.5,
+                maxHeight: "84%",
+                maxWidth: "90%",
+                width: "auto",
+                height: "auto",
+                objectFit: "contain",
+                objectPosition: "center center",
+                filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.12))",
+              }}
+            />
+          ) : (
+            <div
+              style={{
+                width: "58%",
+                aspectRatio: "3 / 4",
+                borderRadius: "8px",
+                border: `2px dashed ${KIT.verde}`,
+                background: "rgba(4, 106, 56, 0.06)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              Foto do jogador
-            </span>
-          </div>
-        )}
+              <span
+                style={{
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontSize: "clamp(10px, 2.2%, 14px)",
+                  fontWeight: 700,
+                  letterSpacing: "0.14em",
+                  color: KIT.verde,
+                  textTransform: "uppercase",
+                  textAlign: "center",
+                  padding: "0 12px",
+                  lineHeight: 1.5,
+                }}
+              >
+                Foto do jogador
+              </span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Nome + número */}
