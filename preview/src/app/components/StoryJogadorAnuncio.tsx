@@ -1,117 +1,146 @@
+import escudoDefault from "@assets/club/escudo-transparente.png";
 import { KIT } from "../kit-tokens";
 
 interface StoryJogadorAnuncioProps {
   numero: string;
   nome: string;
+  posicao: string;
   foto?: string;
+  escudo?: string;
 }
-
-const nomeStyle: React.CSSProperties = {
-  fontFamily: "'Anton', sans-serif",
-  fontSize: "clamp(44px, 12%, 96px)",
-  lineHeight: 0.95,
-  letterSpacing: "-0.01em",
-  textTransform: "uppercase",
-  color: KIT.branco,
-  WebkitTextStroke: `clamp(2px, 0.45vw, 4px) ${KIT.verde}`,
-  paintOrder: "stroke fill",
-  textAlign: "center",
-  width: "100%",
-};
 
 const numeroStyle: React.CSSProperties = {
   fontFamily: "'Anton', sans-serif",
-  fontSize: "clamp(180px, 48%, 420px)",
+  fontSize: "clamp(120px, 34%, 300px)",
   lineHeight: 0.85,
   letterSpacing: "-0.04em",
-  color: KIT.branco,
-  WebkitTextStroke: `clamp(4px, 1.2vw, 10px) ${KIT.verde}`,
+  color: KIT.offWhite,
+  WebkitTextStroke: `clamp(3px, 0.9vw, 8px) ${KIT.verde}`,
   paintOrder: "stroke fill",
   userSelect: "none",
 };
 
-export function StoryJogadorAnuncio({ numero, nome, foto }: StoryJogadorAnuncioProps) {
+const nomeStyle: React.CSSProperties = {
+  fontFamily: "'Anton', sans-serif",
+  fontSize: "clamp(46px, 12.5%, 96px)",
+  lineHeight: 0.95,
+  letterSpacing: "-0.01em",
+  textTransform: "uppercase",
+  color: KIT.preto,
+};
+
+const posicaoValorStyle: React.CSSProperties = {
+  ...nomeStyle,
+};
+
+export function StoryJogadorAnuncio({
+  numero,
+  nome,
+  posicao,
+  foto,
+  escudo = escudoDefault,
+}: StoryJogadorAnuncioProps) {
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
-        background: KIT.branco,
+        background: KIT.offWhite,
         fontFamily: "'Inter', sans-serif",
         position: "relative",
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
+        padding: "clamp(20px, 5%, 36px)",
       }}
     >
-      {/* Número grande atrás */}
+      {/* Cabeçalho — escudo + número */}
       <div
         style={{
-          position: "absolute",
-          top: "8%",
-          left: 0,
-          right: 0,
-          display: "flex",
-          justifyContent: "center",
-          zIndex: 0,
-          pointerEvents: "none",
+          position: "relative",
+          zIndex: 3,
+          flexShrink: 0,
+          minHeight: "clamp(72px, 16%, 120px)",
         }}
       >
-        <span style={numeroStyle}>{numero}</span>
+        <img
+          src={escudo}
+          alt="Desaparecida FC"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "clamp(52px, 13%, 84px)",
+            height: "auto",
+            objectFit: "contain",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: "clamp(14px, 3.5%, 28px)",
+            right: "clamp(28px, 8%, 64px)",
+            lineHeight: 0,
+          }}
+        >
+          <span style={numeroStyle}>{numero}</span>
+        </div>
       </div>
 
-      {/* Faixa verde — detalhe camisola */}
-      <div
-        style={{
-          position: "absolute",
-          top: "42%",
-          left: 0,
-          right: 0,
-          height: "clamp(36px, 6%, 56px)",
-          background: KIT.verde,
-          borderTop: `2px solid ${KIT.preto}`,
-          borderBottom: `2px solid ${KIT.preto}`,
-          zIndex: 1,
-          opacity: 0.92,
-        }}
-      />
-
-      {/* Zona da foto */}
+      {/* Foto — faixa verde atrás, como plantel capa */}
       <div
         style={{
           flex: 1,
           position: "relative",
-          zIndex: 2,
+          zIndex: 1,
           display: "flex",
-          alignItems: "flex-end",
+          alignItems: "center",
           justifyContent: "center",
-          paddingBottom: "22%",
+          minHeight: 0,
+          padding: "clamp(4px, 1%, 10px) 0 clamp(12px, 2.5%, 20px)",
         }}
       >
+        <div
+          style={{
+            position: "absolute",
+            left: "calc(-1 * clamp(20px, 5%, 36px))",
+            right: "calc(-1 * clamp(20px, 5%, 36px))",
+            top: "50%",
+            transform: "translateY(-50%)",
+            height: "clamp(88px, 24%, 180px)",
+            background: KIT.verde,
+            borderTop: `3px solid ${KIT.preto}`,
+            borderBottom: `3px solid ${KIT.preto}`,
+            zIndex: 0,
+          }}
+        />
         {foto ? (
           <img
             src={foto}
             alt={nome}
             style={{
-              maxHeight: "72%",
-              maxWidth: "88%",
+              position: "relative",
+              zIndex: 2,
+              maxHeight: "150%",
+              maxWidth: "90%",
               objectFit: "contain",
-              objectPosition: "bottom center",
-              filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.15))",
+              objectPosition: "center center",
+              transform: "translateY(-3%)",
             }}
           />
         ) : (
           <div
             style={{
-              width: "55%",
+              position: "relative",
+              zIndex: 2,
+              width: "58%",
               aspectRatio: "3 / 4",
-              borderRadius: "8px",
-              border: `2px dashed ${KIT.verde}`,
-              background: "rgba(4, 106, 56, 0.06)",
+              borderRadius: "4px",
+              border: `2px dashed rgba(4, 106, 56, 0.35)`,
+              background: "rgba(255, 255, 255, 0.6)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginBottom: "8%",
             }}
           >
             <span
@@ -129,39 +158,64 @@ export function StoryJogadorAnuncio({ numero, nome, foto }: StoryJogadorAnuncioP
             >
               Foto do jogador
               <br />
-              (upload ou assets/plantel-anuncio/photos/)
+              (assets/plantel-anuncio/photos/)
             </span>
           </div>
         )}
       </div>
 
-      {/* Nome */}
+      {/* Rodapé — nome + posição, riscas, DFC ao centro (como matchday) */}
       <div
         style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
+          position: "relative",
           zIndex: 3,
-          background: KIT.branco,
-          padding: "clamp(16px, 4%, 28px) clamp(12px, 3%, 24px) clamp(20px, 5%, 36px)",
-          borderTop: `4px solid ${KIT.verde}`,
+          flexShrink: 0,
+          paddingTop: "clamp(8px, 2%, 16px)",
         }}
       >
-        <div style={nomeStyle}>{nome}</div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "clamp(12px, 3%, 24px)",
+            marginBottom: "clamp(12px, 3%, 20px)",
+          }}
+        >
+          <div style={nomeStyle}>{nome}</div>
+
+          <div style={{ textAlign: "right", flexShrink: 0 }}>
+            <div
+              style={{
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontSize: "clamp(12px, 2.8%, 18px)",
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                color: KIT.preto,
+                textTransform: "uppercase",
+                marginBottom: "4px",
+              }}
+            >
+              Posição
+            </div>
+            <div style={posicaoValorStyle}>{posicao || "—"}</div>
+          </div>
+        </div>
+
         <div
           style={{
             fontFamily: "'Barlow Condensed', sans-serif",
-            fontSize: "clamp(11px, 2.4%, 16px)",
+            fontSize: "clamp(12px, 2.8%, 18px)",
             fontWeight: 700,
-            letterSpacing: "0.2em",
+            letterSpacing: "0.22em",
             color: KIT.verde,
             textAlign: "center",
-            marginTop: "6px",
             textTransform: "uppercase",
+            marginTop: "clamp(12px, 3%, 20px)",
+            paddingTop: "clamp(4px, 1%, 8px)",
           }}
         >
-          #{numero}
+          DFC
         </div>
       </div>
     </div>

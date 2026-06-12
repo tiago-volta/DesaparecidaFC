@@ -11,12 +11,10 @@ const titleOnBand = (size: string): React.CSSProperties => ({
   zIndex: 2,
   fontFamily: "'Anton', sans-serif",
   fontSize: size,
-  lineHeight: 0.92,
+  lineHeight: 0.88,
   letterSpacing: "-0.01em",
   textTransform: "uppercase",
   color: KIT.branco,
-  WebkitTextStroke: `clamp(1px, 0.25vw, 2px) ${KIT.preto}`,
-  paintOrder: "stroke fill",
 });
 
 export function StoryPlantelCapa({ epoca, escudo }: StoryPlantelCapaProps) {

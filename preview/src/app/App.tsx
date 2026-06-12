@@ -16,6 +16,7 @@ type PhotoId = "huddle" | "plantel" | "bancada";
 interface Jogador {
   numero: string;
   nome: string;
+  posicao?: string;
 }
 
 const TABS: { id: Tab; label: string; desc: string; group: "jogo" | "plantel" }[] = [
@@ -70,8 +71,14 @@ export default function App() {
       : 0
   );
   const [jogadorFotoUpload, setJogadorFotoUpload] = useState<string | undefined>();
+  const [posicaoOverrides, setPosicaoOverrides] = useState<Record<string, string>>({});
 
   const selectedJogador = plantel.jogadores[jogadorIdx] ?? plantel.jogadores[0];
+  const jogadorKey = selectedJogador
+    ? `${selectedJogador.numero}-${slugNome(selectedJogador.nome)}`
+    : "";
+  const jogadorPosicao =
+    posicaoOverrides[jogadorKey] ?? selectedJogador?.posicao ?? "";
   const jogadorFoto = jogadorFotoUpload ?? fotoPlantelParaJogador(selectedJogador);
   const selectedPhoto = PHOTOS.find((p) => p.id === photoId)?.src ?? fotoHuddle;
 
@@ -237,7 +244,9 @@ export default function App() {
               <StoryJogadorAnuncio
                 numero={selectedJogador.numero}
                 nome={selectedJogador.nome.toUpperCase()}
+                posicao={jogadorPosicao}
                 foto={jogadorFoto}
+                escudo={escudo}
               />
             )}
           </div>
@@ -290,6 +299,27 @@ export default function App() {
                         </option>
                       ))}
                     </select>
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Posição</label>
+                    <input
+                      style={inputStyle}
+                      list="posicoes-plantel"
+                      value={jogadorPosicao}
+                      placeholder="Ex: Defesa"
+                      onChange={(e) =>
+                        setPosicaoOverrides((prev) => ({
+                          ...prev,
+                          [jogadorKey]: e.target.value,
+                        }))
+                      }
+                    />
+                    <datalist id="posicoes-plantel">
+                      <option value="Guarda-Redes" />
+                      <option value="Defesa" />
+                      <option value="Médio" />
+                      <option value="Avançado" />
+                    </datalist>
                   </div>
                   <div>
                     <label style={labelStyle}>Foto</label>
