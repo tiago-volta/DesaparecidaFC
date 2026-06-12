@@ -1,0 +1,73 @@
+{
+  "feed": {
+    "matchday": {
+      "status": "approved",
+      "source": "canva",
+      "template": "templates/feed/approved/matchday.png",
+      "format": "1080x1350",
+      "locked": true,
+      "fields": ["jornada", "epoca", "adversario", "data", "hora", "local", "logo_dfc", "logo_adversario", "logo_liga"],
+      "captionKey": "matchday",
+      "when": "2-3 dias antes do jogo"
+    },
+    "resultado": {
+      "status": "approved",
+      "source": "canva",
+      "template": "templates/feed/approved/resultado.png",
+      "format": "1080x1350",
+      "locked": true,
+      "fields": ["jornada", "epoca", "golos_dfc", "golos_adversario", "marcadores", "foto_jogo", "logo_dfc", "logo_adversario"],
+      "captionKeys": ["resultado_vitoria", "resultado_derrota"],
+      "when": "logo após o jogo"
+    }
+  },
+  "stories": {
+    "convocados": {
+      "status": "prototype",
+      "source": "preview-app",
+      "component": "StoryConvocados",
+      "format": "1080x1920",
+      "fields": ["jornada", "epoca", "jogadores", "local", "hora"],
+      "captionKey": "story_convocados",
+      "when": "véspera ou manhã do jogo",
+      "reference": "templates/reference/convocatoria-olinvicta-exemplo.png"
+    },
+    "dia_de_jogo": {
+      "status": "prototype",
+      "source": "preview-app",
+      "component": "StoryDiaDeJogo",
+      "format": "1080x1920",
+      "fields": ["jornada", "epoca", "hora", "adversario", "local"],
+      "captionKey": "story_dia_jogo",
+      "when": "dia do jogo, manhã ou horas antes"
+    }
+  },
+  "ideas_futuras": [
+    {
+      "id": "story_golo",
+      "nome": "Golo!",
+      "descricao": "Story rápida quando marca — número, nome, minuto, placar parcial"
+    },
+    {
+      "id": "story_mvp",
+      "nome": "Homem do jogo",
+      "descricao": "Foto do jogador + nome + stats ou frase curta"
+    },
+    {
+      "id": "story_bastidores",
+      "nome": "Bastidores",
+      "descricao": "Foto do balneário/chegada ao campo com texto mínimo"
+    },
+    {
+      "id": "feed_onze_inicial",
+      "nome": "Onze inicial",
+      "descricao": "Formação tática estilo feed — opcional se quiseres além da lista em story"
+    }
+  ],
+  "calendario_semana_jogo": [
+    { "dia": "-3", "feed": "matchday", "story": null },
+    { "dia": "-1", "feed": null, "story": "convocados" },
+    { "dia": "0 manhã", "feed": null, "story": "dia_de_jogo" },
+    { "dia": "+0 noite", "feed": "resultado", "story": null }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "matchday": "⚽ MATCHDAY | Jornada {jornada}\n{dia} às {hora} · {local}\n\nTodos juntos 💚🖤\n\n#DesaparecidaFC #MiniFootball #Jornada{jornada} #Porto",
+  "resultado_vitoria": "✅ VITÓRIA! {golos_dfc}-{golos_adversario}\nJornada {jornada} · vs {adversario}\n\nMarcadores: {marcadores}\n\nForça Desaparecida 💚\n\n#DesaparecidaFC #MiniFootball #Vitória",
+  "resultado_derrota": "Nem sempre é o nosso dia.\nCabeça erguida e a trabalhar para a próxima 💪\n\n#DesaparecidaFC #MiniFootball",
+  "story_convocados": "📋 Convocados para a Jornada {jornada}!\n{hora} · {local}\n\nVê a story 👆\n\n#DesaparecidaFC #MiniFootball",
+  "story_dia_jogo": "⚽ HOJE JOGAMOS!\n{hora} · {local}\n\nvs {adversario}\n\nVamos Desaparecida 💚🖤\n\n#DesaparecidaFC #DiaDeJogo"
+}

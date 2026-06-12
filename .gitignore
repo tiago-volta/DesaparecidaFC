@@ -1,0 +1,20 @@
+# Exports
+output/feed/*.png
+output/stories/*.png
+
+# Ambiente local
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.cursor/
+
+# Preview app
+preview/node_modules/
+preview/dist/
+node_modules/

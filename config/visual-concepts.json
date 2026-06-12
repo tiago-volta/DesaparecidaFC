@@ -1,0 +1,29 @@
+{
+  "A": {
+    "name": "Frame Arquitetónico",
+    "background": "#0a4d28",
+    "elements": [
+      "Frame decorativa com cantos em branco",
+      "Tipografia MATCH DAY centrada, bold, branca",
+      "Linha divisória fina branca",
+      "Dois círculos com logos separados por ×",
+      "Footer: Local | Dia | Hora",
+      "Topo: Desaparecida FC · Jornada X (letras pequenas espaçadas)"
+    ]
+  },
+  "B": {
+    "name": "Minimal Poster",
+    "preferred": true,
+    "background": "#f4f3ee",
+    "elements": [
+      "Barra verde fina no topo, barra preta fina na base",
+      "Tag preta JORNADA X (canto superior esquerdo)",
+      "@desaparecidafc em cinzento (canto superior direito)",
+      "Dois círculos com logos — DFC (borda verde) vs adversário — VS entre eles",
+      "MATCH em verde + DAY em preto, tamanho máximo",
+      "Linha divisória cinzenta perto da base",
+      "Rodapé esquerdo: Local e Dia",
+      "Rodapé direito: Hora em verde grande"
+    ]
+  }
+}

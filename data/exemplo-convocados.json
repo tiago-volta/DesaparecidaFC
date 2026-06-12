@@ -1,0 +1,23 @@
+{
+  "tipo": "story_convocados",
+  "jornada": 2,
+  "epoca": "2025/2026",
+  "local": "D7 Pedrouços",
+  "hora": "20:00",
+  "jogadores": [
+    { "numero": "2", "nome": "RICARDO" },
+    { "numero": "4", "nome": "TIAGO" },
+    { "numero": "5", "nome": "PINHO" },
+    { "numero": "6", "nome": "DIOGO" },
+    { "numero": "7", "nome": "JAIME" },
+    { "numero": "8", "nome": "PEDRO" },
+    { "numero": "9", "nome": "NUTTING" },
+    { "numero": "11", "nome": "RAFA" },
+    { "numero": "17", "nome": "DAVID" },
+    { "numero": "18", "nome": "G. FERRO" },
+    { "numero": "19", "nome": "FIRNAS" },
+    { "numero": "27", "nome": "VIEIRA" },
+    { "numero": "80", "nome": "NUNO" },
+    { "numero": "88", "nome": "REGALADO" }
+  ]
+}

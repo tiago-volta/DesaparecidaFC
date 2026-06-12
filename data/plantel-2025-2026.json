@@ -1,0 +1,19 @@
+{
+  "epoca": "2025/2026",
+  "jogadores": [
+    { "numero": "2", "nome": "Ricardo", "tamanho": "L" },
+    { "numero": "4", "nome": "Tiago", "tamanho": "L" },
+    { "numero": "5", "nome": "Pinho", "tamanho": "XL" },
+    { "numero": "6", "nome": "Diogo", "tamanho": "L" },
+    { "numero": "7", "nome": "Jaime", "tamanho": "L" },
+    { "numero": "8", "nome": "Pedro", "tamanho": "L" },
+    { "numero": "9", "nome": "Nutting", "tamanho": "L" },
+    { "numero": "11", "nome": "Rafa", "tamanho": "L" },
+    { "numero": "17", "nome": "David", "tamanho": "L" },
+    { "numero": "18", "nome": "G. Ferro", "tamanho": "XL" },
+    { "numero": "19", "nome": "Firnas", "tamanho": "L" },
+    { "numero": "27", "nome": "Vieira", "tamanho": "L" },
+    { "numero": "80", "nome": "Nuno", "tamanho": "L" },
+    { "numero": "88", "nome": "Regalado", "tamanho": "L" }
+  ]
+}

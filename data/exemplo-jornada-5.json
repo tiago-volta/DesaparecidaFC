@@ -1,0 +1,10 @@
+{
+  "tipo": "matchday",
+  "jornada": 5,
+  "adversario": "FC Ramalde",
+  "adversarioSlug": "fc-ramalde",
+  "local": "Campo do Amial",
+  "dia": "Domingo",
+  "hora": "17h",
+  "concepto": "B"
+}
