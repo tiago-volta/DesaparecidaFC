@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StoryDiaDeJogo } from "./components/StoryDiaDeJogo";
 import { StoryConvocados } from "./components/StoryConvocados";
+import { StoryPlantelCapa } from "./components/StoryPlantelCapa";
+import { StoryJogadorAnuncio } from "./components/StoryJogadorAnuncio";
 import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
 import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
 import fotoBancada from "@assets/photos/bancada.jpeg";
 import plantel from "@data/plantel-2025-2026.json";
 
-type Tab = "story-dia" | "story-convocados";
+type Tab = "story-dia" | "story-convocados" | "plantel-capa" | "plantel-jogador";
 type PhotoId = "huddle" | "plantel" | "bancada";
 
 interface Jogador {
@@ -15,9 +17,11 @@ interface Jogador {
   nome: string;
 }
 
-const TABS: { id: Tab; label: string; desc: string }[] = [
-  { id: "story-dia", label: "DIA DE JOGO", desc: "Story para o dia do jogo" },
-  { id: "story-convocados", label: "CONVOCADOS", desc: "Lista de convocados para story" },
+const TABS: { id: Tab; label: string; desc: string; group: "jogo" | "plantel" }[] = [
+  { id: "story-dia", label: "DIA DE JOGO", desc: "Story para o dia do jogo", group: "jogo" },
+  { id: "story-convocados", label: "CONVOCADOS", desc: "Lista de convocados para story", group: "jogo" },
+  { id: "plantel-capa", label: "PLANTEL CAPA", desc: "Abertura da campanha — novo equipamento 25/26", group: "plantel" },
+  { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
 ];
 
 const PHOTOS: { id: PhotoId; label: string; src: string }[] = [
@@ -30,9 +34,19 @@ function plantelToRaw(jogadores: Jogador[]) {
   return jogadores.map((j) => `${j.numero} ${j.nome.toUpperCase()}`).join("\n");
 }
 
+function slugNome(nome: string) {
+  return nome
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\./g, "")
+    .replace(/\s+/g, "-");
+}
+
 export default function App() {
-  const [tab, setTab] = useState<Tab>("story-dia");
+  const [tab, setTab] = useState<Tab>("plantel-capa");
   const [photoId, setPhotoId] = useState<PhotoId>("huddle");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [jornada, setJornada] = useState("JORNADA 2");
   const [season, setSeason] = useState(plantel.epoca);
@@ -41,7 +55,21 @@ export default function App() {
   const [local, setLocal] = useState("D7 PEDROUÇOS");
   const [playersRaw, setPlayersRaw] = useState(plantelToRaw(plantel.jogadores));
 
+  const [jogadorIdx, setJogadorIdx] = useState(
+    plantel.jogadores.findIndex((j) => j.numero === "4") >= 0
+      ? plantel.jogadores.findIndex((j) => j.numero === "4")
+      : 0
+  );
+  const [jogadorFoto, setJogadorFoto] = useState<string | undefined>();
+
+  const selectedJogador = plantel.jogadores[jogadorIdx] ?? plantel.jogadores[0];
   const selectedPhoto = PHOTOS.find((p) => p.id === photoId)?.src ?? fotoHuddle;
+
+  useEffect(() => {
+    return () => {
+      if (jogadorFoto?.startsWith("blob:")) URL.revokeObjectURL(jogadorFoto);
+    };
+  }, [jogadorFoto]);
 
   const players = playersRaw
     .split("\n")
@@ -74,6 +102,18 @@ export default function App() {
     display: "block",
   };
 
+  function handleFotoUpload(file: File | undefined) {
+    if (!file) return;
+    setJogadorFoto((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return URL.createObjectURL(file);
+    });
+  }
+
+  const fotoEsperada = selectedJogador
+    ? `${selectedJogador.numero}-${slugNome(selectedJogador.nome)}.jpg`
+    : "";
+
   return (
     <div
       style={{
@@ -100,7 +140,7 @@ export default function App() {
             style={{
               width: "32px",
               height: "32px",
-              background: "#0a4d28",
+              background: "#046A38",
               borderRadius: "6px",
               display: "flex",
               alignItems: "center",
@@ -113,11 +153,11 @@ export default function App() {
             <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", color: "#fff", textTransform: "uppercase" }}>
               DESAPARECIDA FC
             </div>
-            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)" }}>Preview de stories · feed usa templates Canva aprovados</div>
+            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)" }}>Preview stories · equipamento branco/verde 25/26</div>
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: "0" }}>
+        <div style={{ display: "flex", gap: "0", flexWrap: "wrap" }}>
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -126,14 +166,14 @@ export default function App() {
                 background: "none",
                 border: "none",
                 cursor: "pointer",
-                padding: "12px 18px",
-                borderBottom: tab === t.id ? "2px solid #0a4d28" : "2px solid transparent",
+                padding: "12px 14px",
+                borderBottom: tab === t.id ? `2px solid ${t.group === "plantel" ? "#046A38" : "#0a4d28"}` : "2px solid transparent",
               }}
             >
               <span
                 style={{
                   fontFamily: "'Barlow Condensed', sans-serif",
-                  fontSize: "13px",
+                  fontSize: "12px",
                   fontWeight: 800,
                   letterSpacing: "0.08em",
                   color: tab === t.id ? "#fff" : "rgba(255,255,255,0.45)",
@@ -182,6 +222,14 @@ export default function App() {
                 homeLogo={escudo}
               />
             )}
+            {tab === "plantel-capa" && <StoryPlantelCapa epoca={season} escudo={escudo} />}
+            {tab === "plantel-jogador" && (
+              <StoryJogadorAnuncio
+                numero={selectedJogador.numero}
+                nome={selectedJogador.nome.toUpperCase()}
+                foto={jogadorFoto}
+              />
+            )}
           </div>
         </div>
 
@@ -207,14 +255,76 @@ export default function App() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-              <div>
-                <label style={labelStyle}>Jornada</label>
-                <input style={inputStyle} value={jornada} onChange={(e) => setJornada(e.target.value)} />
-              </div>
-              <div>
-                <label style={labelStyle}>Época</label>
-                <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
-              </div>
+              {(tab === "plantel-capa" || tab === "plantel-jogador") && (
+                <div>
+                  <label style={labelStyle}>Época</label>
+                  <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
+                </div>
+              )}
+
+              {tab === "plantel-jogador" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Jogador</label>
+                    <select
+                      value={jogadorIdx}
+                      onChange={(e) => {
+                        setJogadorIdx(Number(e.target.value));
+                        setJogadorFoto(undefined);
+                      }}
+                      style={{ ...inputStyle, cursor: "pointer" }}
+                    >
+                      {plantel.jogadores.map((j, i) => (
+                        <option key={j.numero} value={i} style={{ background: "#111" }}>
+                          {j.numero} — {j.nome}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Foto</label>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      style={{ display: "none" }}
+                      onChange={(e) => handleFotoUpload(e.target.files?.[0])}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      style={{
+                        ...inputStyle,
+                        cursor: "pointer",
+                        textAlign: "left",
+                        borderColor: "rgba(4, 106, 56, 0.5)",
+                        color: "#4ADE80",
+                      }}
+                    >
+                      Carregar foto…
+                    </button>
+                    <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.3)", marginTop: "6px", lineHeight: 1.5 }}>
+                      Guarda como: <code style={{ color: "#4ADE80" }}>{fotoEsperada}</code>
+                      <br />
+                      em assets/plantel-anuncio/photos/
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {(tab === "story-dia" || tab === "story-convocados") && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Jornada</label>
+                    <input style={inputStyle} value={jornada} onChange={(e) => setJornada(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Época</label>
+                    <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
+                  </div>
+                </>
+              )}
+
               {tab === "story-dia" && (
                 <>
                   <div>
@@ -251,14 +361,19 @@ export default function App() {
                   </div>
                 </>
               )}
-              <div>
-                <label style={labelStyle}>Hora</label>
-                <input style={inputStyle} value={hora} onChange={(e) => setHora(e.target.value)} />
-              </div>
-              <div>
-                <label style={labelStyle}>Local</label>
-                <input style={inputStyle} value={local} onChange={(e) => setLocal(e.target.value)} />
-              </div>
+
+              {(tab === "story-dia" || tab === "story-convocados") && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Hora</label>
+                    <input style={inputStyle} value={hora} onChange={(e) => setHora(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Local</label>
+                    <input style={inputStyle} value={local} onChange={(e) => setLocal(e.target.value)} />
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -289,11 +404,7 @@ export default function App() {
                 style={{ ...inputStyle, minHeight: "220px", resize: "vertical", lineHeight: 1.7 }}
                 value={playersRaw}
                 onChange={(e) => setPlayersRaw(e.target.value)}
-                placeholder={"2 RICARDO\n4 TIAGO"}
               />
-              <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.25)", marginTop: "4px" }}>
-                Um por linha: nº APELIDO. Apaga quem não joga.
-              </div>
             </div>
           )}
 
@@ -301,8 +412,8 @@ export default function App() {
             style={{
               marginTop: "auto",
               padding: "14px",
-              background: "rgba(10,77,40,0.2)",
-              border: "1px solid rgba(10,77,40,0.35)",
+              background: "rgba(4, 106, 56, 0.15)",
+              border: "1px solid rgba(4, 106, 56, 0.35)",
               borderRadius: "6px",
             }}
           >
@@ -310,7 +421,7 @@ export default function App() {
               Exportar story
             </div>
             <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
-              Screenshot ou export 1080×1920 px. Posts de feed: edita os templates em templates/feed/approved/ no Canva.
+              Screenshot 1080×1920. Campanha plantel: capa → 14 jogadores → publicar no Instagram.
             </div>
           </div>
         </div>

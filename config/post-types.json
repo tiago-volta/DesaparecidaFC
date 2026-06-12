@@ -40,6 +40,25 @@
       "fields": ["jornada", "epoca", "hora", "adversario", "local"],
       "captionKey": "story_dia_jogo",
       "when": "dia do jogo, manhã ou horas antes"
+    },
+    "plantel_capa": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "StoryPlantelCapa",
+      "format": "1080x1920",
+      "kit": "branco-verde-2526",
+      "when": "início da campanha de anúncio do plantel"
+    },
+    "plantel_jogador": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "StoryJogadorAnuncio",
+      "format": "1080x1920",
+      "kit": "branco-verde-2526",
+      "fields": ["numero", "nome", "foto"],
+      "captionKey": "story_plantel_jogador",
+      "when": "uma story por jogador após capa",
+      "config": "config/plantel-anuncio-template.json"
     }
   },
   "ideas_futuras": [

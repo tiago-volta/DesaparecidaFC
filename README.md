@@ -59,6 +59,25 @@ npm run dev
 
 Fotos disponíveis no painel: Corporização, Plantel, Bancada.
 
+## Anúncio plantel — novo equipamento 25/26
+
+Templates branco/verde (Pantone 349C) inspirados no anúncio anterior, adaptados ao kit novo.
+
+| Story | Uso |
+|-------|-----|
+| **Plantel capa** | Abertura — PLANTEL + 25/26 + escudo |
+| **Jogador** | Uma story por jogador — número, foto, nome |
+
+**Quando tiveres as fotos:**
+
+1. Guarda em `assets/plantel-anuncio/photos/` como `4-tiago.jpg`, `2-ricardo.jpg`, etc.
+2. No preview → tab **JOGADOR** → escolhe jogador → **Carregar foto**
+3. Screenshot 1080×1920 → `output/stories/`
+
+Ordem sugerida: capa → jogadores por número → caption com `story_plantel_jogador`.
+
+Ver `config/plantel-anuncio-template.json`.
+
 ## Captions
 
 ```powershell

@@ -1,0 +1,40 @@
+{
+  "epoca": "2025/2026",
+  "kit": {
+    "nome": "Branco e verde 25/26",
+    "cores": {
+      "verde": "#046A38",
+      "verdeEscuro": "#0a4d28",
+      "branco": "#ffffff",
+      "preto": "#111111"
+    },
+    "maquete": "assets/equipamento/maquete-novo-equipamento.jpg"
+  },
+  "templates": {
+    "capa": {
+      "component": "StoryPlantelCapa",
+      "format": "1080x1920",
+      "descricao": "Story de abertura — PLANTEL + época + escudo"
+    },
+    "jogador": {
+      "component": "StoryJogadorAnuncio",
+      "format": "1080x1920",
+      "descricao": "Anúncio individual — número atrás, foto, nome"
+    }
+  },
+  "fotos": {
+    "pasta": "assets/plantel-anuncio/photos/",
+    "convencao": "{numero}-{slug}.jpg",
+    "exemplos": [
+      "2-ricardo.jpg",
+      "4-tiago.jpg",
+      "5-pinho.jpg"
+    ],
+    "notas": "Foto recortada de preferência (fundo removido ou neutro). Peito para cima, centrado."
+  },
+  "ordemPublicacao": [
+    "1. Story capa PLANTEL",
+    "2. Uma story por jogador (ordem por número)",
+    "3. Story final opcional — foto de grupo"
+  ]
+}

@@ -39,6 +39,10 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 |------|------------|
 | Convocados | `StoryConvocados` |
 | Dia de jogo | `StoryDiaDeJogo` |
+| Plantel capa | `StoryPlantelCapa` |
+| Plantel jogador | `StoryJogadorAnuncio` |
+
+Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 
 ## Workflow
 

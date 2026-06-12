@@ -4,6 +4,7 @@
   "epoca": "2025/2026",
   "colors": {
     "verde": "#0a4d28",
+    "verdeKit": "#046A38",
     "branco": "#ffffff",
     "preto": "#111111",
     "offWhite": "#f4f3ee"
@@ -12,6 +13,7 @@
     "logoDfc": "assets/club/escudo-transparente.png",
     "logoDfcEscudo": "assets/club/escudo.png",
     "equipamento": "assets/equipamento/maquete-novo-equipamento.jpg",
+    "plantelAnuncioPhotos": "assets/plantel-anuncio/photos/",
     "photos": {
       "huddle": "assets/photos/equipa-huddle.jpeg",
       "plantelGrupo": "assets/photos/plantel-grupo.jpeg",
