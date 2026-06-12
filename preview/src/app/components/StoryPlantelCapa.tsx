@@ -50,28 +50,6 @@ export function StoryPlantelCapa({ epoca, escudo }: StoryPlantelCapaProps) {
         }}
       />
 
-      {/* Listras rodapé — eco do escudo */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: "14%",
-          display: "flex",
-        }}
-      >
-        {Array.from({ length: 7 }).map((_, i) => (
-          <div
-            key={i}
-            style={{
-              flex: 1,
-              background: i % 2 === 0 ? KIT.verde : KIT.preto,
-            }}
-          />
-        ))}
-      </div>
-
       <div
         style={{
           position: "relative",
