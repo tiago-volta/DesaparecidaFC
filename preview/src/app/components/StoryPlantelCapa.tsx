@@ -6,14 +6,16 @@ interface StoryPlantelCapaProps {
   escudo?: string;
 }
 
-const titleStyle = (size: string): React.CSSProperties => ({
+const titleOnBand = (size: string): React.CSSProperties => ({
+  position: "relative",
+  zIndex: 2,
   fontFamily: "'Anton', sans-serif",
   fontSize: size,
   lineHeight: 0.92,
   letterSpacing: "-0.01em",
   textTransform: "uppercase",
   color: KIT.branco,
-  WebkitTextStroke: `clamp(2px, 0.5vw, 5px) ${KIT.verde}`,
+  WebkitTextStroke: `clamp(1px, 0.25vw, 2px) ${KIT.preto}`,
   paintOrder: "stroke fill",
 });
 
@@ -32,48 +34,52 @@ export function StoryPlantelCapa({ epoca, escudo }: StoryPlantelCapaProps) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
+        gap: "clamp(24px, 6%, 48px)",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* Faixa horizontal estilo camisola */}
-      <div
-        style={{
-          position: "absolute",
-          top: "38%",
-          left: 0,
-          right: 0,
-          height: "clamp(48px, 8%, 72px)",
-          background: KIT.verde,
-          borderTop: `3px solid ${KIT.preto}`,
-          borderBottom: `3px solid ${KIT.preto}`,
-        }}
-      />
-
+      {/* Texto + faixa verde agrupados */}
       <div
         style={{
           position: "relative",
-          zIndex: 1,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "clamp(8px, 2%, 16px)",
-          marginTop: "-8%",
+          gap: "clamp(4px, 1%, 8px)",
+          width: "100%",
+          padding: "clamp(12px, 3%, 20px) 0",
         }}
       >
-        <div style={titleStyle("clamp(56px, 16%, 120px)")}>PLANTEL</div>
-        <div style={titleStyle("clamp(40px, 11%, 88px)")}>{ano}</div>
-        <img
-          src={escudoSrc}
-          alt="Desaparecida FC"
+        <div
           style={{
-            width: "clamp(100px, 22%, 180px)",
-            height: "auto",
-            marginTop: "clamp(16px, 4%, 32px)",
-            filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.12))",
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: "50%",
+            transform: "translateY(-50%)",
+            height: "100%",
+            background: KIT.verde,
+            borderTop: `3px solid ${KIT.preto}`,
+            borderBottom: `3px solid ${KIT.preto}`,
+            zIndex: 1,
           }}
         />
+        <div style={titleOnBand("clamp(56px, 16%, 120px)")}>PLANTEL</div>
+        <div style={titleOnBand("clamp(40px, 11%, 88px)")}>{ano}</div>
       </div>
+
+      <img
+        src={escudoSrc}
+        alt="Desaparecida FC"
+        style={{
+          position: "relative",
+          zIndex: 2,
+          width: "clamp(100px, 22%, 180px)",
+          height: "auto",
+          filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.12))",
+        }}
+      />
     </div>
   );
 }
