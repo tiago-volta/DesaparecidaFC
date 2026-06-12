@@ -7,6 +7,7 @@ import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
 import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
 import fotoBancada from "@assets/photos/bancada.jpeg";
+import fotoTiago from "@assets/plantel-anuncio/photos/4-tiago.png";
 import plantel from "@data/plantel-2025-2026.json";
 
 type Tab = "story-dia" | "story-convocados" | "plantel-capa" | "plantel-jogador";
@@ -43,6 +44,14 @@ function slugNome(nome: string) {
     .replace(/\s+/g, "-");
 }
 
+const PLANTEL_FOTOS: Record<string, string> = {
+  "4-tiago": fotoTiago,
+};
+
+function fotoPlantelParaJogador(j: Jogador) {
+  return PLANTEL_FOTOS[`${j.numero}-${slugNome(j.nome)}`];
+}
+
 export default function App() {
   const [tab, setTab] = useState<Tab>("plantel-capa");
   const [photoId, setPhotoId] = useState<PhotoId>("huddle");
@@ -60,16 +69,17 @@ export default function App() {
       ? plantel.jogadores.findIndex((j) => j.numero === "4")
       : 0
   );
-  const [jogadorFoto, setJogadorFoto] = useState<string | undefined>();
+  const [jogadorFotoUpload, setJogadorFotoUpload] = useState<string | undefined>();
 
   const selectedJogador = plantel.jogadores[jogadorIdx] ?? plantel.jogadores[0];
+  const jogadorFoto = jogadorFotoUpload ?? fotoPlantelParaJogador(selectedJogador);
   const selectedPhoto = PHOTOS.find((p) => p.id === photoId)?.src ?? fotoHuddle;
 
   useEffect(() => {
     return () => {
-      if (jogadorFoto?.startsWith("blob:")) URL.revokeObjectURL(jogadorFoto);
+      if (jogadorFotoUpload?.startsWith("blob:")) URL.revokeObjectURL(jogadorFotoUpload);
     };
-  }, [jogadorFoto]);
+  }, [jogadorFotoUpload]);
 
   const players = playersRaw
     .split("\n")
@@ -104,7 +114,7 @@ export default function App() {
 
   function handleFotoUpload(file: File | undefined) {
     if (!file) return;
-    setJogadorFoto((prev) => {
+    setJogadorFotoUpload((prev) => {
       if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
       return URL.createObjectURL(file);
     });
@@ -270,7 +280,7 @@ export default function App() {
                       value={jogadorIdx}
                       onChange={(e) => {
                         setJogadorIdx(Number(e.target.value));
-                        setJogadorFoto(undefined);
+                        setJogadorFotoUpload(undefined);
                       }}
                       style={{ ...inputStyle, cursor: "pointer" }}
                     >

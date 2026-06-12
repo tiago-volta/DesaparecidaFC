@@ -24,7 +24,7 @@
   },
   "fotos": {
     "pasta": "assets/plantel-anuncio/photos/",
-    "convencao": "{numero}-{slug}.jpg",
+    "convencao": "{numero}-{slug}.jpg ou .png",
     "exemplos": [
       "2-ricardo.jpg",
       "4-tiago.jpg",
