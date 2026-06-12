@@ -21,11 +21,11 @@ const nomeStyle: React.CSSProperties = {
 
 const numeroStyle: React.CSSProperties = {
   fontFamily: "'Anton', sans-serif",
-  fontSize: "clamp(120px, 32%, 260px)",
+  fontSize: "clamp(180px, 48%, 420px)",
   lineHeight: 0.85,
   letterSpacing: "-0.04em",
   color: KIT.branco,
-  WebkitTextStroke: `clamp(2px, 0.6vw, 5px) ${KIT.verde}`,
+  WebkitTextStroke: `clamp(4px, 1.2vw, 10px) ${KIT.verde}`,
   paintOrder: "stroke fill",
   userSelect: "none",
 };
@@ -44,114 +44,105 @@ export function StoryJogadorAnuncio({ numero, nome, foto }: StoryJogadorAnuncioP
         flexDirection: "column",
       }}
     >
-      {/* Área central: número atrás + foto */}
+      {/* Número grande atrás */}
+      <div
+        style={{
+          position: "absolute",
+          top: "8%",
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      >
+        <span style={numeroStyle}>{numero}</span>
+      </div>
+
+      {/* Faixa verde — detalhe camisola */}
+      <div
+        style={{
+          position: "absolute",
+          top: "42%",
+          left: 0,
+          right: 0,
+          height: "clamp(36px, 6%, 56px)",
+          background: KIT.verde,
+          borderTop: `2px solid ${KIT.preto}`,
+          borderBottom: `2px solid ${KIT.preto}`,
+          zIndex: 1,
+          opacity: 0.92,
+        }}
+      />
+
+      {/* Zona da foto */}
       <div
         style={{
           flex: 1,
           position: "relative",
+          zIndex: 2,
           display: "flex",
-          alignItems: "center",
+          alignItems: "flex-end",
           justifyContent: "center",
-          minHeight: 0,
-          padding: "2% 4% 0",
+          paddingBottom: "22%",
         }}
       >
-        {/* Número atrás — mais pequeno que o original */}
-        <div
-          style={{
-            position: "absolute",
-            top: "10%",
-            left: 0,
-            right: 0,
-            display: "flex",
-            justifyContent: "center",
-            zIndex: 0,
-            pointerEvents: "none",
-          }}
-        >
-          <span style={numeroStyle}>{numero}</span>
-        </div>
-
-        {/* Faixa verde — detalhe camisola */}
-        <div
-          style={{
-            position: "absolute",
-            top: "46%",
-            left: 0,
-            right: 0,
-            height: "clamp(32px, 5.5%, 48px)",
-            background: KIT.verde,
-            borderTop: `2px solid ${KIT.preto}`,
-            borderBottom: `2px solid ${KIT.preto}`,
-            zIndex: 1,
-          }}
-        />
-
-        {/* Foto centrada como no exemplo */}
-        <div
-          style={{
-            position: "relative",
-            zIndex: 2,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-            height: "100%",
-          }}
-        >
-          {foto ? (
-            <img
-              src={foto}
-              alt={nome}
+        {foto ? (
+          <img
+            src={foto}
+            alt={nome}
+            style={{
+              maxHeight: "72%",
+              maxWidth: "88%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.15))",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: "55%",
+              aspectRatio: "3 / 4",
+              borderRadius: "8px",
+              border: `2px dashed ${KIT.verde}`,
+              background: "rgba(4, 106, 56, 0.06)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: "8%",
+            }}
+          >
+            <span
               style={{
-                maxHeight: "84%",
-                maxWidth: "90%",
-                width: "auto",
-                height: "auto",
-                objectFit: "contain",
-                objectPosition: "center center",
-                filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.12))",
-              }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "58%",
-                aspectRatio: "3 / 4",
-                borderRadius: "8px",
-                border: `2px dashed ${KIT.verde}`,
-                background: "rgba(4, 106, 56, 0.06)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontSize: "clamp(10px, 2.2%, 14px)",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                color: KIT.verde,
+                textTransform: "uppercase",
+                textAlign: "center",
+                padding: "0 12px",
+                lineHeight: 1.5,
               }}
             >
-              <span
-                style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
-                  fontSize: "clamp(10px, 2.2%, 14px)",
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  color: KIT.verde,
-                  textTransform: "uppercase",
-                  textAlign: "center",
-                  padding: "0 12px",
-                  lineHeight: 1.5,
-                }}
-              >
-                Foto do jogador
-              </span>
-            </div>
-          )}
-        </div>
+              Foto do jogador
+              <br />
+              (upload ou assets/plantel-anuncio/photos/)
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Nome + número */}
+      {/* Nome */}
       <div
         style={{
-          position: "relative",
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
           zIndex: 3,
-          flexShrink: 0,
           background: KIT.branco,
           padding: "clamp(16px, 4%, 28px) clamp(12px, 3%, 24px) clamp(20px, 5%, 36px)",
           borderTop: `4px solid ${KIT.verde}`,
