@@ -2,6 +2,8 @@
 
 Posts de Instagram para o Desaparecida FC: feed (Canva) + stories (preview app).
 
+Repositório: [github.com/tiago-volta/DesaparecidaFC](https://github.com/tiago-volta/DesaparecidaFC)
+
 ## Estrutura
 
 ```
