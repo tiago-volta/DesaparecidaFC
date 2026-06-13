@@ -3,6 +3,10 @@ import { StoryDiaDeJogo } from "./components/StoryDiaDeJogo";
 import { StoryConvocados } from "./components/StoryConvocados";
 import { StoryPlantelCapa } from "./components/StoryPlantelCapa";
 import { StoryJogadorAnuncio } from "./components/StoryJogadorAnuncio";
+import { FeedMatchday } from "./components/FeedMatchday";
+import { FeedResultado, parseMarcadores } from "./components/FeedResultado";
+import { FeedCanvas } from "./feed-canvas";
+import { logoAdversario, logoLigaApmf } from "./feed-assets";
 import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
 import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
@@ -10,8 +14,15 @@ import fotoBancada from "@assets/photos/bancada.jpeg";
 import fotoTiago from "@assets/plantel-anuncio/photos/4-tiago.png";
 import plantel from "@data/plantel-2025-2026.json";
 
-type Tab = "story-dia" | "story-convocados" | "plantel-capa" | "plantel-jogador";
+type Tab =
+  | "feed-matchday"
+  | "feed-resultado"
+  | "story-dia"
+  | "story-convocados"
+  | "plantel-capa"
+  | "plantel-jogador";
 type PhotoId = "huddle" | "plantel" | "bancada";
+type TabGroup = "feed" | "jogo" | "plantel";
 
 interface Jogador {
   numero: string;
@@ -19,12 +30,20 @@ interface Jogador {
   posicao?: string;
 }
 
-const TABS: { id: Tab; label: string; desc: string; group: "jogo" | "plantel" }[] = [
+const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
+  { id: "feed-matchday", label: "MATCHDAY", desc: "Post feed pré-jogo · 1080×1350", group: "feed" },
+  { id: "feed-resultado", label: "RESULTADO", desc: "Post feed pós-jogo · 1080×1350", group: "feed" },
   { id: "story-dia", label: "DIA DE JOGO", desc: "Story para o dia do jogo", group: "jogo" },
   { id: "story-convocados", label: "CONVOCADOS", desc: "Lista de convocados para story", group: "jogo" },
   { id: "plantel-capa", label: "PLANTEL CAPA", desc: "Abertura da campanha — novo equipamento 25/26", group: "plantel" },
   { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
 ];
+
+const TAB_ACCENT: Record<TabGroup, string> = {
+  feed: "#046A38",
+  jogo: "#0a4d28",
+  plantel: "#046A38",
+};
 
 const PHOTOS: { id: PhotoId; label: string; src: string }[] = [
   { id: "huddle", label: "Corporização", src: fotoHuddle },
@@ -54,7 +73,7 @@ function fotoPlantelParaJogador(j: Jogador) {
 }
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("plantel-capa");
+  const [tab, setTab] = useState<Tab>("feed-matchday");
   const [photoId, setPhotoId] = useState<PhotoId>("huddle");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -63,6 +82,10 @@ export default function App() {
   const [adversario, setAdversario] = useState("OLYMPIQUE DA INVICTA");
   const [hora, setHora] = useState("20:00");
   const [local, setLocal] = useState("D7 PEDROUÇOS");
+  const [dia, setDia] = useState("14/06");
+  const [golosDfc, setGolosDfc] = useState("5");
+  const [golosAdversario, setGolosAdversario] = useState("0");
+  const [marcadoresRaw, setMarcadoresRaw] = useState("4 TIAGO 3\n9 JAIME 1\n7 RICARDO 1");
   const [playersRaw, setPlayersRaw] = useState(plantelToRaw(plantel.jogadores));
 
   const [jogadorIdx, setJogadorIdx] = useState(
@@ -131,6 +154,11 @@ export default function App() {
     ? `${selectedJogador.numero}-${slugNome(selectedJogador.nome)}.jpg`
     : "";
 
+  const activeTab = TABS.find((t) => t.id === tab);
+  const isFeed = tab === "feed-matchday" || tab === "feed-resultado";
+  const marcadores = parseMarcadores(marcadoresRaw);
+  const awayLogo = logoAdversario(adversario);
+
   return (
     <div
       style={{
@@ -170,7 +198,9 @@ export default function App() {
             <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", color: "#fff", textTransform: "uppercase" }}>
               DESAPARECIDA FC
             </div>
-            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)" }}>Preview stories · equipamento branco/verde 25/26</div>
+            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)" }}>
+              Preview feed + stories · equipamento branco/verde 25/26
+            </div>
           </div>
         </div>
 
@@ -184,7 +214,7 @@ export default function App() {
                 border: "none",
                 cursor: "pointer",
                 padding: "12px 14px",
-                borderBottom: tab === t.id ? `2px solid ${t.group === "plantel" ? "#046A38" : "#0a4d28"}` : "2px solid transparent",
+                borderBottom: tab === t.id ? `2px solid ${TAB_ACCENT[t.group]}` : "2px solid transparent",
               }}
             >
               <span
@@ -207,17 +237,51 @@ export default function App() {
       <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "32px", overflow: "auto" }}>
           <div
+            data-preview-frame
             style={{
               position: "relative",
-              aspectRatio: "9 / 16",
+              aspectRatio: isFeed ? "4 / 5" : "9 / 16",
               maxHeight: "calc(100vh - 120px)",
-              maxWidth: "calc((100vh - 120px) * 9 / 16)",
+              maxWidth: isFeed
+                ? "calc((100vh - 120px) * 4 / 5)"
+                : "calc((100vh - 120px) * 9 / 16)",
               width: "100%",
               boxShadow: "0 24px 80px rgba(0,0,0,0.6)",
               borderRadius: "4px",
               overflow: "hidden",
             }}
           >
+            {tab === "feed-matchday" && (
+              <FeedCanvas>
+                <FeedMatchday
+                  jornada={jornada}
+                  season={season}
+                  adversario={adversario}
+                  dia={dia}
+                  hora={hora}
+                  local={local}
+                  homeLogo={escudo}
+                  awayLogo={awayLogo}
+                  leagueLogo={logoLigaApmf}
+                />
+              </FeedCanvas>
+            )}
+            {tab === "feed-resultado" && (
+              <FeedCanvas>
+                <FeedResultado
+                  jornada={jornada}
+                  season={season}
+                  adversario={adversario}
+                  golosDfc={Number(golosDfc) || 0}
+                  golosAdversario={Number(golosAdversario) || 0}
+                  marcadores={marcadores}
+                  fotoJogo={selectedPhoto}
+                  homeLogo={escudo}
+                  awayLogo={awayLogo}
+                  leagueLogo={logoLigaApmf}
+                />
+              </FeedCanvas>
+            )}
             {tab === "story-dia" && (
               <StoryDiaDeJogo
                 jornada={jornada}
@@ -235,6 +299,7 @@ export default function App() {
                 season={season}
                 local={local}
                 hora={hora}
+                adversario={adversario}
                 players={players}
                 homeLogo={escudo}
               />
@@ -274,6 +339,87 @@ export default function App() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {(tab === "feed-matchday" || tab === "feed-resultado") && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Jornada</label>
+                    <input style={inputStyle} value={jornada} onChange={(e) => setJornada(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Época</label>
+                    <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Adversário</label>
+                    <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
+                  </div>
+                </>
+              )}
+
+              {tab === "feed-matchday" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Dia</label>
+                    <input style={inputStyle} value={dia} onChange={(e) => setDia(e.target.value)} placeholder="14/06" />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Hora</label>
+                    <input style={inputStyle} value={hora} onChange={(e) => setHora(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Local</label>
+                    <input style={inputStyle} value={local} onChange={(e) => setLocal(e.target.value)} />
+                  </div>
+                </>
+              )}
+
+              {tab === "feed-resultado" && (
+                <>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                    <div>
+                      <label style={labelStyle}>Golos DFC</label>
+                      <input style={inputStyle} value={golosDfc} onChange={(e) => setGolosDfc(e.target.value)} />
+                    </div>
+                    <div>
+                      <label style={labelStyle}>Golos adv.</label>
+                      <input
+                        style={inputStyle}
+                        value={golosAdversario}
+                        onChange={(e) => setGolosAdversario(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Foto do jogo</label>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                      {PHOTOS.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setPhotoId(p.id)}
+                          style={{
+                            padding: "8px 12px",
+                            borderRadius: "6px",
+                            border: photoId === p.id ? "1px solid #0a4d28" : "1px solid rgba(255,255,255,0.1)",
+                            background: photoId === p.id ? "rgba(10,77,40,0.25)" : "rgba(255,255,255,0.05)",
+                            color: photoId === p.id ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                            fontFamily: "'Barlow Condensed', sans-serif",
+                            fontWeight: 700,
+                            fontSize: "12px",
+                            letterSpacing: "0.08em",
+                            textTransform: "uppercase",
+                            cursor: "pointer",
+                            textAlign: "left",
+                          }}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
               {(tab === "plantel-capa" || tab === "plantel-jogador") && (
                 <div>
                   <label style={labelStyle}>Época</label>
@@ -362,15 +508,15 @@ export default function App() {
                     <label style={labelStyle}>Época</label>
                     <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
                   </div>
+                  <div>
+                    <label style={labelStyle}>Adversário</label>
+                    <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
+                  </div>
                 </>
               )}
 
               {tab === "story-dia" && (
                 <>
-                  <div>
-                    <label style={labelStyle}>Adversário</label>
-                    <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
-                  </div>
                   <div>
                     <label style={labelStyle}>Foto de fundo</label>
                     <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -417,6 +563,20 @@ export default function App() {
             </div>
           </div>
 
+          {tab === "feed-resultado" && (
+            <div>
+              <label style={labelStyle}>Marcadores</label>
+              <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.35)", marginBottom: "6px", lineHeight: 1.5 }}>
+                Uma linha por jogador: <code style={{ color: "#4ADE80" }}>4 TIAGO 3</code>
+              </div>
+              <textarea
+                style={{ ...inputStyle, minHeight: "100px", resize: "vertical", lineHeight: 1.7 }}
+                value={marcadoresRaw}
+                onChange={(e) => setMarcadoresRaw(e.target.value)}
+              />
+            </div>
+          )}
+
           {tab === "story-convocados" && (
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
@@ -458,10 +618,12 @@ export default function App() {
             }}
           >
             <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "9px", fontWeight: 700, letterSpacing: "0.16em", color: "#4ADE80", textTransform: "uppercase", marginBottom: "6px" }}>
-              Exportar story
+              Exportar
             </div>
             <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
-              Screenshot 1080×1920. Campanha plantel: capa → 14 jogadores → publicar no Instagram.
+              {isFeed
+                ? "Screenshot 1080×1350 para o feed do Instagram."
+                : "Screenshot 1080×1920 para stories do Instagram."}
             </div>
           </div>
         </div>

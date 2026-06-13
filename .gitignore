@@ -1,6 +1,7 @@
 # Exports
 output/feed/*.png
 output/stories/*.png
+output/stories/plantel/*.png
 
 # Ambiente local
 .env

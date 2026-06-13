@@ -1,3 +1,6 @@
+import escudoDefault from "@assets/club/escudo-transparente.png";
+import { KIT } from "../kit-tokens";
+
 interface Player {
   numero: string;
   nome: string;
@@ -8,11 +11,78 @@ interface StoryConvocadosProps {
   season: string;
   local: string;
   hora: string;
+  adversario?: string;
   players: Player[];
   homeLogo?: string;
 }
 
-export function StoryConvocados({ jornada, season, local, hora, players, homeLogo }: StoryConvocadosProps) {
+const labelStyle: React.CSSProperties = {
+  fontFamily: "'Barlow Condensed', sans-serif",
+  fontSize: "clamp(9px, 2%, 13px)",
+  fontWeight: 700,
+  letterSpacing: "0.14em",
+  color: KIT.verde,
+  textTransform: "uppercase",
+};
+
+const metaValueStyle: React.CSSProperties = {
+  fontFamily: "'Barlow Condensed', sans-serif",
+  fontSize: "clamp(12px, 2.8%, 20px)",
+  fontWeight: 800,
+  letterSpacing: "0.04em",
+  color: KIT.preto,
+  textTransform: "uppercase",
+};
+
+function PlayerRow({ numero, nome }: Player) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "baseline",
+        gap: "clamp(8px, 2%, 12px)",
+        padding: "clamp(5px, 1.2%, 9px) 0",
+        borderBottom: `1px solid rgba(4, 106, 56, 0.12)`,
+      }}
+    >
+      <span
+        style={{
+          fontFamily: "'Anton', sans-serif",
+          fontSize: "clamp(18px, 4.5%, 32px)",
+          lineHeight: 1,
+          color: KIT.verde,
+          minWidth: "clamp(22px, 5%, 36px)",
+          flexShrink: 0,
+        }}
+      >
+        {numero}
+      </span>
+      <span
+        style={{
+          fontFamily: "'Barlow Condensed', sans-serif",
+          fontSize: "clamp(11px, 2.6%, 17px)",
+          fontWeight: 800,
+          letterSpacing: "0.05em",
+          color: KIT.preto,
+          textTransform: "uppercase",
+          lineHeight: 1.1,
+        }}
+      >
+        {nome}
+      </span>
+    </div>
+  );
+}
+
+export function StoryConvocados({
+  jornada,
+  season,
+  local,
+  hora,
+  adversario,
+  players,
+  homeLogo = escudoDefault,
+}: StoryConvocadosProps) {
   const half = Math.ceil(players.length / 2);
   const col1 = players.slice(0, half);
   const col2 = players.slice(half);
@@ -22,172 +92,217 @@ export function StoryConvocados({ jornada, season, local, hora, players, homeLog
       style={{
         width: "100%",
         height: "100%",
-        background: "#004D24",
+        background: KIT.offWhite,
         fontFamily: "'Inter', sans-serif",
-        display: "flex",
-        flexDirection: "column",
-        padding: "8% 7%",
         position: "relative",
         overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        padding: "clamp(18px, 4.5%, 32px)",
       }}
     >
-      {/* BG texture dots */}
+      {/* Bordas laterais — eco matchday */}
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          pointerEvents: "none",
-        }}
-      />
-      {/* Accent line left */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
           top: 0,
           bottom: 0,
-          width: "5px",
-          background: "#006E35",
+          left: 0,
+          width: "clamp(6px, 1.5%, 12px)",
+          background: KIT.verde,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          right: 0,
+          width: "clamp(6px, 1.5%, 12px)",
+          background: KIT.verde,
         }}
       />
 
-      <div style={{ position: "relative", zIndex: 1, height: "100%", display: "flex", flexDirection: "column" }}>
-        {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "5%" }}>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          minHeight: 0,
+        }}
+      >
+        {/* Cabeçalho — jornada · escudo · liga */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr auto 1fr",
+            alignItems: "start",
+            gap: "8px",
+            marginBottom: "clamp(14px, 3.5%, 24px)",
+          }}
+        >
           <div>
+            <div style={labelStyle}>{jornada}</div>
             <div
               style={{
-                fontFamily: "'Anton', sans-serif",
-                fontSize: "clamp(36px, 10%, 80px)",
-                color: "#ffffff",
-                textTransform: "uppercase",
-                lineHeight: 0.9,
-                letterSpacing: "-0.01em",
+                width: "clamp(28px, 8%, 48px)",
+                height: "2px",
+                background: KIT.verde,
+                marginTop: "6px",
               }}
-            >
-              CONVO
-            </div>
-            <div
-              style={{
-                fontFamily: "'Anton', sans-serif",
-                fontSize: "clamp(36px, 10%, 80px)",
-                color: "#4ADE80",
-                textTransform: "uppercase",
-                lineHeight: 0.9,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              CADOS
-            </div>
+            />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
-            <div
-              style={{
-                width: "clamp(40px, 9%, 65px)",
-                height: "clamp(40px, 9%, 65px)",
-                borderRadius: "8px",
-                background: "rgba(255,255,255,0.1)",
-                border: "2px solid rgba(255,255,255,0.15)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {homeLogo ? (
-                <img src={homeLogo} alt="Logo" style={{ width: "85%", height: "85%", objectFit: "contain" }} />
-              ) : (
-                <span style={{ color: "#fff", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: "clamp(8px, 1.8%, 13px)" }}>DFC</span>
-              )}
-            </div>
-            <div style={{ textAlign: "right" }}>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(8px, 1.6%, 11px)", fontWeight: 700, letterSpacing: "0.15em", color: "rgba(255,255,255,0.4)", textTransform: "uppercase" }}>
-                {jornada}
-              </div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(8px, 1.6%, 11px)", fontWeight: 700, letterSpacing: "0.15em", color: "rgba(255,255,255,0.4)", textTransform: "uppercase" }}>
-                {season}
-              </div>
-            </div>
+          <img
+            src={homeLogo}
+            alt="Desaparecida FC"
+            style={{
+              width: "clamp(44px, 11%, 68px)",
+              height: "auto",
+              objectFit: "contain",
+              justifySelf: "center",
+            }}
+          />
+          <div style={{ ...labelStyle, textAlign: "right", alignSelf: "start", justifySelf: "end" }}>
+            Liga Verão
           </div>
         </div>
 
-        {/* Divider */}
-        <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.18)", marginBottom: "4%" }} />
+        {/* Título + faixa verde */}
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            justifyContent: "center",
+            padding: "clamp(10px, 2.5%, 16px) 0",
+            marginBottom: "clamp(10px, 2.5%, 16px)",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: "calc(-1 * clamp(18px, 4.5%, 32px))",
+              right: "calc(-1 * clamp(18px, 4.5%, 32px))",
+              top: "50%",
+              transform: "translateY(-50%)",
+              height: "clamp(44px, 11%, 72px)",
+              background: KIT.verde,
+              borderTop: `3px solid ${KIT.preto}`,
+              borderBottom: `3px solid ${KIT.preto}`,
+              zIndex: 0,
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              fontFamily: "'Anton', sans-serif",
+              fontSize: "clamp(36px, 10%, 72px)",
+              lineHeight: 0.88,
+              letterSpacing: "-0.01em",
+              textTransform: "uppercase",
+              color: KIT.branco,
+              textAlign: "center",
+            }}
+          >
+            CONVOCADOS
+          </div>
+        </div>
 
-        {/* Players grid */}
-        <div style={{ flex: 1, display: "flex", gap: "6%" }}>
+        {adversario && (
+          <div
+            style={{
+              ...metaValueStyle,
+              textAlign: "center",
+              fontSize: "clamp(11px, 2.5%, 16px)",
+              fontWeight: 700,
+              letterSpacing: "0.12em",
+              color: KIT.verde,
+              marginBottom: "clamp(8px, 2%, 14px)",
+            }}
+          >
+            VS {adversario}
+          </div>
+        )}
+
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            background: "rgba(4, 106, 56, 0.2)",
+            marginBottom: "clamp(8px, 2%, 14px)",
+          }}
+        />
+
+        {/* Lista — 2 colunas */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            gap: "clamp(12px, 3%, 20px)",
+            minHeight: 0,
+            overflow: "hidden",
+          }}
+        >
           {[col1, col2].map((col, ci) => (
-            <div key={ci} style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0" }}>
+            <div
+              key={ci}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                minWidth: 0,
+              }}
+            >
               {col.map((p, i) => (
-                <div
-                  key={i}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "clamp(8px, 2%, 14px)",
-                    padding: "clamp(7px, 1.8%, 13px) 0",
-                    borderBottom: "1px solid rgba(255,255,255,0.1)",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
-                      fontSize: "clamp(10px, 2.2%, 16px)",
-                      fontWeight: 700,
-                      color: "#4ADE80",
-                      minWidth: "clamp(18px, 4%, 28px)",
-                    }}
-                  >
-                    {p.numero}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
-                      fontSize: "clamp(11px, 2.5%, 18px)",
-                      fontWeight: 800,
-                      color: "#ffffff",
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {p.nome}
-                  </span>
-                </div>
+                <PlayerRow key={`${p.numero}-${i}`} {...p} />
               ))}
             </div>
           ))}
         </div>
 
-        {/* Footer */}
-        <div style={{ marginTop: "4%" }}>
-          <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.18)", marginBottom: "3%" }} />
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-            <span
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: "clamp(10px, 2.2%, 16px)",
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-                color: "rgba(255,255,255,0.7)",
-                textTransform: "uppercase",
-              }}
-            >
-              {local}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: "clamp(10px, 2.2%, 16px)",
-                fontWeight: 800,
-                letterSpacing: "0.04em",
-                color: "#fff",
-              }}
-            >
-              {hora}
-            </span>
+        {/* Meta jogo — local · hora */}
+        <div
+          style={{
+            marginTop: "clamp(10px, 2.5%, 16px)",
+            paddingTop: "clamp(10px, 2.5%, 16px)",
+            borderTop: `1px solid rgba(4, 106, 56, 0.2)`,
+          }}
+        >
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "clamp(8px, 2%, 16px)",
+              marginBottom: "clamp(10px, 2.5%, 16px)",
+            }}
+          >
+            <div>
+              <div style={labelStyle}>Local</div>
+              <div style={{ ...metaValueStyle, marginTop: "4px", fontSize: "clamp(10px, 2.3%, 15px)" }}>
+                {local}
+              </div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={labelStyle}>Hora</div>
+              <div style={{ ...metaValueStyle, marginTop: "4px" }}>{hora}</div>
+            </div>
           </div>
-          <div style={{ width: "100%", height: "4px", background: "#006E35", marginTop: "3%", borderRadius: "1px" }} />
+
+          <div
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontSize: "clamp(12px, 2.8%, 18px)",
+              fontWeight: 700,
+              letterSpacing: "0.22em",
+              color: KIT.verde,
+              textAlign: "center",
+              textTransform: "uppercase",
+            }}
+          >
+            DFC
+          </div>
         </div>
       </div>
     </div>
