@@ -1,0 +1,91 @@
+{
+  "grupo": "Grupo B",
+  "jornada": 1,
+  "epoca": "2025/2026",
+  "legenda": [
+    { "label": "Apuramento", "tipo": "qualify" }
+  ],
+  "equipas": [
+    {
+      "posicao": 1,
+      "nome": "Blue Army FC",
+      "slug": "blue-army",
+      "pts": 3,
+      "pj": 1,
+      "v": 1,
+      "e": 0,
+      "d": 0,
+      "gm": 5,
+      "gc": 3,
+      "form": ["V"],
+      "zona": "qualify"
+    },
+    {
+      "posicao": 2,
+      "nome": "Mocidade Sangemil",
+      "slug": "mocidade-sangemil",
+      "pts": 3,
+      "pj": 1,
+      "v": 1,
+      "e": 0,
+      "d": 0,
+      "gm": 5,
+      "gc": 3,
+      "form": ["V"],
+      "zona": "qualify"
+    },
+    {
+      "posicao": 3,
+      "nome": "Olympique Da Invicta",
+      "slug": "olympique-da-invicta",
+      "pts": 1,
+      "pj": 1,
+      "v": 0,
+      "e": 1,
+      "d": 0,
+      "gm": 4,
+      "gc": 4,
+      "form": ["E"]
+    },
+    {
+      "posicao": 4,
+      "nome": "GDU Al Espadal",
+      "slug": "gdu-al-espadal",
+      "pts": 1,
+      "pj": 1,
+      "v": 0,
+      "e": 1,
+      "d": 0,
+      "gm": 4,
+      "gc": 4,
+      "form": ["E"]
+    },
+    {
+      "posicao": 5,
+      "nome": "Desaparecida FC",
+      "slug": "desaparecida-fc",
+      "pts": 0,
+      "pj": 1,
+      "v": 0,
+      "e": 0,
+      "d": 1,
+      "gm": 3,
+      "gc": 5,
+      "form": ["D"],
+      "destaque": true
+    },
+    {
+      "posicao": 6,
+      "nome": "Old Boys United",
+      "slug": "old-boys-united",
+      "pts": 0,
+      "pj": 1,
+      "v": 0,
+      "e": 0,
+      "d": 1,
+      "gm": 3,
+      "gc": 5,
+      "form": ["D"]
+    }
+  ]
+}

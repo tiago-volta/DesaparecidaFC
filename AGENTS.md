@@ -18,6 +18,8 @@
 | Foto bancada | `assets/photos/bancada.jpeg` |
 | Logo adversário | `assets/logos/<slug>.png` |
 
+Logos Grupo B (2025/26): `blue-army`, `olympique-da-invicta`, `gdu-al-espadal`, `old-boys-united`, `mocidade-sangemil`.
+
 ## Plantel
 
 Fonte: `data/plantel-2025-2026.json`
@@ -33,14 +35,23 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 | Matchday | `templates/feed/approved/matchday.png` |
 | Resultado | `templates/feed/approved/resultado.png` |
 
+### Feed (preview app)
+
+| Tipo | Componente | Quando |
+|------|------------|--------|
+| Classificação | `FeedClassificacao` | Fim de época (post feed) |
+
 ### Stories (preview app)
 
-| Tipo | Componente |
-|------|------------|
-| Convocados | `StoryConvocados` |
-| Dia de jogo | `StoryDiaDeJogo` |
-| Plantel capa | `StoryPlantelCapa` |
-| Plantel jogador | `StoryJogadorAnuncio` |
+| Tipo | Componente | Quando |
+|------|------------|--------|
+| Convocados | `StoryConvocados` | Véspera / manhã do jogo |
+| Classificação | `StoryClassificacao` | Após cada jornada |
+| Dia de jogo | `StoryDiaDeJogo` | Dia do jogo |
+| Plantel capa | `StoryPlantelCapa` | Campanha plantel |
+| Plantel jogador | `StoryJogadorAnuncio` | Anúncio individual |
+
+Dados classificação: `data/exemplo-classificacao-grupo-b.json`
 
 Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 
@@ -49,7 +60,9 @@ Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 1. Confirmar dados do jogo.
 2. **Convocados:** plantel → remover ausentes → preview → export.
 3. **Feed:** Canva → export → caption.
-4. **Story dia de jogo:** escolher foto → preview → export.
+4. **Classificação story:** atualizar JSON → tab CLASSIFICAÇÃO (jogo) → export PNG.
+5. **Classificação feed:** fim de época → tab CLASS. FEED → export PNG.
+6. **Story dia de jogo:** escolher foto → preview → export.
 
 ## Catálogo
 

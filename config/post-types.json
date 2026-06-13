@@ -19,6 +19,17 @@
       "fields": ["jornada", "epoca", "golos_dfc", "golos_adversario", "marcadores", "foto_jogo", "logo_dfc", "logo_adversario"],
       "captionKeys": ["resultado_vitoria", "resultado_derrota"],
       "when": "logo após o jogo"
+    },
+    "classificacao": {
+      "status": "prototype",
+      "source": "preview-app",
+      "component": "FeedClassificacao",
+      "format": "1080x1350",
+      "fields": ["grupo", "jornada", "epoca", "equipas"],
+      "captionKey": "classificacao",
+      "when": "fim de época (post feed)",
+      "design": "design/classificacao-feed.md",
+      "dataExample": "data/exemplo-classificacao-grupo-b.json"
     }
   },
   "stories": {
@@ -59,6 +70,16 @@
       "captionKey": "story_plantel_jogador",
       "when": "uma story por jogador após capa",
       "config": "config/plantel-anuncio-template.json"
+    },
+    "classificacao": {
+      "status": "prototype",
+      "source": "preview-app",
+      "component": "StoryClassificacao",
+      "format": "1080x1920",
+      "fields": ["grupo", "jornada", "epoca", "equipas"],
+      "captionKey": "story_classificacao",
+      "when": "após cada jornada",
+      "dataExample": "data/exemplo-classificacao-grupo-b.json"
     }
   },
   "ideas_futuras": [

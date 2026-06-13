@@ -1,8 +1,7 @@
-import logoLigaApmf from "@assets/logos/liga-apmf.png";
-import logoOlympique from "@assets/logos/olympique-da-invicta.png";
 import rodapeRiscas from "@assets/feed/rodape-riscas.png";
+import { logoAdversario, logoLigaApmf } from "./team-logos";
 
-export { logoLigaApmf, logoOlympique, rodapeRiscas };
+export { logoLigaApmf, logoAdversario, rodapeRiscas };
 
 export function slugAdversario(nome: string) {
   return nome
@@ -11,12 +10,4 @@ export function slugAdversario(nome: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/\./g, "")
     .replace(/\s+/g, "-");
-}
-
-const ADVERSARIO_LOGOS: Record<string, string> = {
-  "olympique-da-invicta": logoOlympique,
-};
-
-export function logoAdversario(nome: string) {
-  return ADVERSARIO_LOGOS[slugAdversario(nome)];
 }

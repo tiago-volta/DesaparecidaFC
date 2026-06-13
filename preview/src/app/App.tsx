@@ -5,8 +5,11 @@ import { StoryPlantelCapa } from "./components/StoryPlantelCapa";
 import { StoryJogadorAnuncio } from "./components/StoryJogadorAnuncio";
 import { FeedMatchday } from "./components/FeedMatchday";
 import { FeedResultado, parseMarcadores } from "./components/FeedResultado";
+import { FeedClassificacao } from "./components/FeedClassificacao";
+import { StoryClassificacao } from "./components/StoryClassificacao";
 import { FeedCanvas } from "./feed-canvas";
 import { logoAdversario, logoLigaApmf } from "./feed-assets";
+import { normalizeClassificacao, type ClassificacaoData } from "./classificacao-types";
 import { exportPreviewFrame, FEED_EXPORT, STORY_EXPORT } from "./export-frame";
 import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
@@ -14,12 +17,17 @@ import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
 import fotoBancada from "@assets/photos/bancada.jpeg";
 import fotoTiago from "@assets/plantel-anuncio/photos/4-tiago.png";
 import plantel from "@data/plantel-2025-2026.json";
+import classificacaoExemplo from "@data/exemplo-classificacao-grupo-b.json";
+
+const CLASSIFICACAO_DATA = normalizeClassificacao(classificacaoExemplo as ClassificacaoData);
 
 type Tab =
   | "feed-matchday"
   | "feed-resultado"
+  | "feed-classificacao"
   | "story-dia"
   | "story-convocados"
+  | "story-classificacao"
   | "plantel-capa"
   | "plantel-jogador";
 type PhotoId = "huddle" | "plantel" | "bancada";
@@ -34,8 +42,10 @@ interface Jogador {
 const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
   { id: "feed-matchday", label: "MATCHDAY", desc: "Post feed pré-jogo · 1080×1350", group: "feed" },
   { id: "feed-resultado", label: "RESULTADO", desc: "Post feed pós-jogo · 1080×1350", group: "feed" },
+  { id: "feed-classificacao", label: "CLASS. FEED", desc: "Post feed · fim de época · 1080×1350", group: "feed" },
   { id: "story-dia", label: "DIA DE JOGO", desc: "Story para o dia do jogo", group: "jogo" },
   { id: "story-convocados", label: "CONVOCADOS", desc: "Lista de convocados para story", group: "jogo" },
+  { id: "story-classificacao", label: "CLASSIFICAÇÃO", desc: "Story após jornada · stats em data/exemplo-classificacao-grupo-b.json", group: "jogo" },
   { id: "plantel-capa", label: "PLANTEL CAPA", desc: "Abertura da campanha — novo equipamento 25/26", group: "plantel" },
   { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
 ];
@@ -43,8 +53,10 @@ const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
 const EXPORT_FILENAMES: Record<Tab, string> = {
   "feed-matchday": "matchday.png",
   "feed-resultado": "resultado.png",
+  "feed-classificacao": "classificacao-feed.png",
   "story-dia": "dia-de-jogo.png",
   "story-convocados": "convocados.png",
+  "story-classificacao": "classificacao.png",
   "plantel-capa": "plantel-capa.png",
   "plantel-jogador": "jogador.png",
 };
@@ -98,6 +110,7 @@ export default function App() {
   const [golosAdversario, setGolosAdversario] = useState("0");
   const [marcadoresRaw, setMarcadoresRaw] = useState("4 TIAGO 3\n9 JAIME 1\n7 RICARDO 1");
   const [playersRaw, setPlayersRaw] = useState(plantelToRaw(plantel.jogadores));
+  const [classificacaoJornada, setClassificacaoJornada] = useState(String(CLASSIFICACAO_DATA.jornada));
 
   const [jogadorIdx, setJogadorIdx] = useState(
     plantel.jogadores.findIndex((j) => j.numero === "4") >= 0
@@ -165,8 +178,14 @@ export default function App() {
     ? `${selectedJogador.numero}-${slugNome(selectedJogador.nome)}.jpg`
     : "";
 
-  const activeTab = TABS.find((t) => t.id === tab);
-  const isFeed = tab === "feed-matchday" || tab === "feed-resultado";
+  const isFeed =
+    tab === "feed-matchday" || tab === "feed-resultado" || tab === "feed-classificacao";
+
+  const storyClassificacaoData: ClassificacaoData = {
+    ...CLASSIFICACAO_DATA,
+    jornada: classificacaoJornada,
+  };
+
   const marcadores = parseMarcadores(marcadoresRaw);
   const awayLogo = logoAdversario(adversario);
 
@@ -299,6 +318,14 @@ export default function App() {
                 />
               </FeedCanvas>
             )}
+            {tab === "story-classificacao" && (
+              <StoryClassificacao data={storyClassificacaoData} leagueLogo={logoLigaApmf} homeLogo={escudo} />
+            )}
+            {tab === "feed-classificacao" && (
+              <FeedCanvas>
+                <FeedClassificacao data={CLASSIFICACAO_DATA} leagueLogo={logoLigaApmf} />
+              </FeedCanvas>
+            )}
             {tab === "feed-resultado" && (
               <FeedCanvas>
                 <FeedResultado
@@ -372,6 +399,18 @@ export default function App() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {tab === "story-classificacao" && (
+                <div>
+                  <label style={labelStyle}>Jornada</label>
+                  <input
+                    style={inputStyle}
+                    value={classificacaoJornada}
+                    onChange={(e) => setClassificacaoJornada(e.target.value)}
+                    placeholder="1"
+                  />
+                </div>
+              )}
+
               {(tab === "feed-matchday" || tab === "feed-resultado") && (
                 <>
                   <div>

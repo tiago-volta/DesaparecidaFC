@@ -4,5 +4,7 @@
   "resultado_derrota": "Nem sempre é o nosso dia.\nCabeça erguida e a trabalhar para a próxima 💪\n\n#DesaparecidaFC #MiniFootball",
   "story_convocados": "📋 Convocados para a Jornada {jornada}!\n{hora} · {local}\n\nVê a story 👆\n\n#DesaparecidaFC #MiniFootball",
   "story_dia_jogo": "⚽ HOJE JOGAMOS!\n{hora} · {local}\n\nvs {adversario}\n\nVamos Desaparecida 💚🖤\n\n#DesaparecidaFC #DiaDeJogo",
-  "story_plantel_jogador": "🟢 NOVO EQUIPAMENTO · PLANTEL 25/26\n\n{nome} · #{numero}\n\n#DesaparecidaFC #Plantel2526 #MiniFootball"
+  "story_plantel_jogador": "🟢 NOVO EQUIPAMENTO · PLANTEL 25/26\n\n{nome} · #{numero}\n\n#DesaparecidaFC #Plantel2526 #MiniFootball",
+  "classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada} · {grupo}\n\nAssim está o {grupo} após a jornada {jornada}.\n\n#DesaparecidaFC #LigaVerão #MiniFootballPortugal #Classificação",
+  "story_classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada}\n\nAssim está o {grupo}.\n\n#DesaparecidaFC #LigaVerão #Classificação"
 }
