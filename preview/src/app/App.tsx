@@ -7,6 +7,7 @@ import { FeedMatchday } from "./components/FeedMatchday";
 import { FeedResultado, parseMarcadores } from "./components/FeedResultado";
 import { FeedCanvas } from "./feed-canvas";
 import { logoAdversario, logoLigaApmf } from "./feed-assets";
+import { exportPreviewFrame, FEED_EXPORT, STORY_EXPORT } from "./export-frame";
 import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
 import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
@@ -39,6 +40,14 @@ const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
   { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
 ];
 
+const EXPORT_FILENAMES: Record<Tab, string> = {
+  "feed-matchday": "matchday.png",
+  "feed-resultado": "resultado.png",
+  "story-dia": "dia-de-jogo.png",
+  "story-convocados": "convocados.png",
+  "plantel-capa": "plantel-capa.png",
+  "plantel-jogador": "jogador.png",
+};
 const TAB_ACCENT: Record<TabGroup, string> = {
   feed: "#046A38",
   jogo: "#0a4d28",
@@ -76,6 +85,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("feed-matchday");
   const [photoId, setPhotoId] = useState<PhotoId>("huddle");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewFrameRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
 
   const [jornada, setJornada] = useState("JORNADA 2");
   const [season, setSeason] = useState(plantel.epoca);
@@ -159,6 +170,27 @@ export default function App() {
   const marcadores = parseMarcadores(marcadoresRaw);
   const awayLogo = logoAdversario(adversario);
 
+  async function handleExport() {
+    const frame = previewFrameRef.current;
+    if (!frame || exporting) return;
+
+    const exportSize = isFeed ? FEED_EXPORT : STORY_EXPORT;
+    let filename = EXPORT_FILENAMES[tab];
+    if (tab === "plantel-jogador" && selectedJogador) {
+      filename = `jogador-${selectedJogador.numero}-${slugNome(selectedJogador.nome)}.png`;
+    }
+
+    setExporting(true);
+    try {
+      await exportPreviewFrame(frame, exportSize.width, exportSize.height, filename);
+    } catch (err) {
+      console.error(err);
+      window.alert("Não foi possível exportar. Tenta outra vez.");
+    } finally {
+      setExporting(false);
+    }
+  }
+
   return (
     <div
       style={{
@@ -237,6 +269,7 @@ export default function App() {
       <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "32px", overflow: "auto" }}>
           <div
+            ref={previewFrameRef}
             data-preview-frame
             style={{
               position: "relative",
@@ -617,13 +650,34 @@ export default function App() {
               borderRadius: "6px",
             }}
           >
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "9px", fontWeight: 700, letterSpacing: "0.16em", color: "#4ADE80", textTransform: "uppercase", marginBottom: "6px" }}>
+            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "9px", fontWeight: 700, letterSpacing: "0.16em", color: "#4ADE80", textTransform: "uppercase", marginBottom: "8px" }}>
               Exportar
             </div>
-            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
+            <button
+              type="button"
+              onClick={handleExport}
+              disabled={exporting}
+              style={{
+                width: "100%",
+                padding: "10px 12px",
+                borderRadius: "6px",
+                border: "none",
+                cursor: exporting ? "wait" : "pointer",
+                background: exporting ? "rgba(4, 106, 56, 0.35)" : "#046A38",
+                color: "#fff",
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontSize: "13px",
+                fontWeight: 800,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}
+            >
+              {exporting ? "A exportar…" : "Descarregar PNG"}
+            </button>
+            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)", lineHeight: 1.5, marginTop: "8px" }}>
               {isFeed
-                ? "Screenshot 1080×1350 para o feed do Instagram."
-                : "Screenshot 1080×1920 para stories do Instagram."}
+                ? "1080×1350 · igual ao preview"
+                : "1080×1920 · igual ao preview"}
             </div>
           </div>
         </div>

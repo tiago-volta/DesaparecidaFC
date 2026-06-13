@@ -238,11 +238,8 @@ export function StoryConvocados({
         {/* Lista — 2 colunas */}
         <div
           style={{
-            flex: 1,
             display: "flex",
             gap: "clamp(12px, 3%, 20px)",
-            minHeight: 0,
-            overflow: "hidden",
           }}
         >
           {[col1, col2].map((col, ci) => (
@@ -265,7 +262,7 @@ export function StoryConvocados({
         {/* Meta jogo — local · hora */}
         <div
           style={{
-            marginTop: "clamp(10px, 2.5%, 16px)",
+            marginTop: "auto",
             paddingTop: "clamp(10px, 2.5%, 16px)",
             borderTop: `1px solid rgba(4, 106, 56, 0.2)`,
           }}
