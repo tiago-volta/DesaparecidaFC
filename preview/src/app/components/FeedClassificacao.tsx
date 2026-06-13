@@ -4,7 +4,7 @@ import {
   FeedTitle,
 } from "../feed-shared";
 import { FEED_TYPO } from "../feed-typography";
-import { logoLigaApmf, logoEquipa, iniciaisEquipa } from "../classificacao-assets";
+import { logoLigaApmf, logoEquipa, iniciaisEquipa } from "../team-logos";
 import {
   CLASS_COLORS,
   CLASS_GRID,
@@ -14,7 +14,9 @@ import {
 import { epocaCurta } from "../kit-tokens";
 import {
   dg,
+  formatJornadaLabel,
   normalizeClassificacao,
+  padForm,
   type ClassificacaoData,
   type ClassificacaoEquipa,
   type FormResult,
@@ -121,8 +123,7 @@ function statCell(value: number | string, bold = false) {
 
 function TableRow({ equipa, alt }: { equipa: ClassificacaoEquipa; alt: boolean }) {
   const highlight = equipa.destaque;
-  const form = [...equipa.form];
-  while (form.length < 5) form.push("-");
+  const form = padForm(equipa.form);
   const goalDiff = dg(equipa);
   const topThree = equipa.posicao <= 3;
 
@@ -189,9 +190,7 @@ function TableRow({ equipa, alt }: { equipa: ClassificacaoEquipa; alt: boolean }
 
 export function FeedClassificacao({ data, leagueLogo = logoLigaApmf }: FeedClassificacaoProps) {
   const equipas = normalizeClassificacao(data).equipas;
-  const jornadaLabel = String(data.jornada).toUpperCase().startsWith("JORNADA")
-    ? String(data.jornada)
-    : `JORNADA ${data.jornada}`;
+  const jornadaLabel = formatJornadaLabel(data.jornada);
 
   return (
     <FeedRoot>

@@ -1,9 +1,11 @@
 import escudoDefault from "@assets/club/escudo-transparente.png";
-import { logoLigaApmf, logoEquipa, iniciaisEquipa } from "../classificacao-assets";
+import { logoLigaApmf, logoEquipa, iniciaisEquipa } from "../team-logos";
 import { KIT, epocaCurta } from "../kit-tokens";
 import {
   dg,
+  formatJornadaLabel,
   normalizeClassificacao,
+  padForm,
   type ClassificacaoData,
   type ClassificacaoEquipa,
   type FormResult,
@@ -127,8 +129,7 @@ function Stat({ value, bold = false }: { value: number | string; bold?: boolean 
 
 function TableRow({ equipa }: { equipa: ClassificacaoEquipa }) {
   const highlight = equipa.destaque;
-  const form = [...equipa.form];
-  while (form.length < 5) form.push("-");
+  const form = padForm(equipa.form);
   const goalDiff = dg(equipa);
   const topThree = equipa.posicao <= 3;
 
@@ -214,9 +215,7 @@ export function StoryClassificacao({
   homeLogo = escudoDefault,
 }: StoryClassificacaoProps) {
   const equipas = normalizeClassificacao(data).equipas;
-  const jornadaLabel = String(data.jornada).toUpperCase().startsWith("JORNADA")
-    ? String(data.jornada)
-    : `JORNADA ${data.jornada}`;
+  const jornadaLabel = formatJornadaLabel(data.jornada);
 
   return (
     <div

@@ -30,12 +30,15 @@ export function dg(e: ClassificacaoEquipa) {
   return e.gm - e.gc;
 }
 
-export function parseClassificacao(raw: string): ClassificacaoData {
-  const parsed = JSON.parse(raw) as ClassificacaoData;
-  if (!parsed.grupo || !parsed.equipas?.length) {
-    throw new Error("JSON inválido: falta grupo ou equipas");
-  }
-  return normalizeClassificacao(parsed);
+export function formatJornadaLabel(jornada: number | string) {
+  const label = String(jornada);
+  return label.toUpperCase().startsWith("JORNADA") ? label : `JORNADA ${label}`;
+}
+
+export function padForm(form: FormResult[], size = 5): FormResult[] {
+  const padded = [...form];
+  while (padded.length < size) padded.push("-");
+  return padded;
 }
 
 /** Mantém a ordem/posições do JSON (classificação oficial). */

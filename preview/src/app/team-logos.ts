@@ -27,7 +27,6 @@ for (const [path, url] of Object.entries(logoFiles)) {
 const SLUG_ALIASES: Record<string, string> = {
   "blue-army-fc": "blue-army",
   "blue-army-football-club": "blue-army",
-  "gdu-al-espadal": "gdu-al-espadal",
   "g-d-u-al-espadal": "gdu-al-espadal",
   "mocidade-sangemil-s-a": "mocidade-sangemil",
   "msgac": "mocidade-sangemil",
