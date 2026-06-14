@@ -16,8 +16,9 @@ DesaparecidaFC/
 │   │   └── bancada.jpeg         bancada / dugout
 │   ├── equipamento/
 │   └── logos/                   logos adversários (<slug>.png)
+├── DESIGN.md                    design system (tokens, tipografia, regras)
 ├── config/
-│   ├── brand.json
+│   ├── brand.json               cores canónicas (espelhadas em kit-tokens.ts)
 │   └── post-types.json
 ├── data/
 │   ├── plantel-2025-2026.json   plantel completo da época

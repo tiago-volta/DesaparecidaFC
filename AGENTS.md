@@ -5,7 +5,8 @@
 - Clube: Desaparecida FC
 - Instagram: @desaparecidafc
 - Época: 2025/2026
-- Verde `#0a4d28`, branco, preto, off-white `#f4f3ee`
+- Design system: **`DESIGN.md`** (tokens, tipografia, do's/don'ts)
+- Cores: verde-marca `#0a4d28`, verde-kit `#046A38`, branco, preto, off-white `#f4f3ee` (`config/brand.json`)
 
 ## Assets
 

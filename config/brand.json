@@ -2,9 +2,12 @@
   "club": "Desaparecida FC",
   "instagram": "@desaparecidafc",
   "epoca": "2025/2026",
+  "designSystem": "DESIGN.md",
   "colors": {
-    "verde": "#0a4d28",
+    "canvas": "#f4f3ee",
+    "verdeMarca": "#0a4d28",
     "verdeKit": "#046A38",
+    "verde": "#0a4d28",
     "branco": "#ffffff",
     "preto": "#111111",
     "offWhite": "#f4f3ee"
