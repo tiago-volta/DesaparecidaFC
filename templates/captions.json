@@ -6,5 +6,6 @@
   "story_dia_jogo": "⚽ HOJE JOGAMOS!\n{hora} · {local}\n\nvs {adversario}\n\nVamos Desaparecida 💚🖤\n\n#DesaparecidaFC #DiaDeJogo",
   "story_plantel_jogador": "🟢 NOVO EQUIPAMENTO · PLANTEL 25/26\n\n{nome} · #{numero}\n\n#DesaparecidaFC #Plantel2526 #MiniFootball",
   "classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada} · {grupo}\n\nAssim está o {grupo} após a jornada {jornada}.\n\n#DesaparecidaFC #LigaVerão #MiniFootballPortugal #Classificação",
-  "story_classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada}\n\nAssim está o {grupo}.\n\n#DesaparecidaFC #LigaVerão #Classificação"
+  "story_classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada}\n\nAssim está o {grupo}.\n\n#DesaparecidaFC #LigaVerão #Classificação",
+  "story_recrutamento_guarda_redes": "🧤 Procuramos guarda-redes para a época {epoca}.\n\nManda DM 👇\n@desaparecidafc\n\n#DesaparecidaFC #Recrutamento #GuardaRedes #Porto"
 }

@@ -51,6 +51,7 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 | Dia de jogo | `StoryDiaDeJogo` | Dia do jogo |
 | Plantel capa | `StoryPlantelCapa` | Campanha plantel |
 | Plantel jogador | `StoryJogadorAnuncio` | Anúncio individual |
+| Recrutamento GR | `StoryRecrutamento` | Evergreen · falta guarda-redes |
 
 Dados classificação: `data/exemplo-classificacao-grupo-b.json`
 
@@ -64,6 +65,7 @@ Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 4. **Classificação story:** atualizar JSON → tab CLASSIFICAÇÃO (jogo) → export PNG.
 5. **Classificação feed:** fim de época → tab CLASS. FEED → export PNG.
 6. **Story dia de jogo:** escolher foto → preview → export.
+7. **Recrutamento:** tab RECRUTAMENTO → ajustar campos → export → caption `story_recrutamento_guarda_redes`.
 
 ## Catálogo
 

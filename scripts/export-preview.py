@@ -30,6 +30,7 @@ TABS = [
     ("RESULTADO", "resultado.png", OUTPUT_FEED, 1080, 1350),
     ("DIA DE JOGO", "dia-de-jogo.png", OUTPUT_STORIES, 1080, 1920),
     ("CONVOCADOS", "convocados.png", OUTPUT_STORIES, 1080, 1920),
+    ("RECRUTAMENTO", "recrutamento-guarda-redes.png", OUTPUT_STORIES, 1080, 1920),
     ("PLANTEL CAPA", "plantel-capa.png", OUTPUT_STORIES, 1080, 1920),
 ]
 
@@ -163,6 +164,8 @@ def resolve_tabs(filter_arg: str | None) -> list[tuple[str, str, Path, int, int]
         "dia-de-jogo": "DIA DE JOGO",
         "dia": "DIA DE JOGO",
         "convocados": "CONVOCADOS",
+        "recrutamento": "RECRUTAMENTO",
+        "guarda-redes": "RECRUTAMENTO",
         "plantel-capa": "PLANTEL CAPA",
         "capa": "PLANTEL CAPA",
     }

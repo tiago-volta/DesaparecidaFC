@@ -23,4 +23,5 @@ export const FEED_LAYOUT = {
   titleTop: 220,
   vsTop: 415,
   metaTop: 660,
+  resultadoMarcadoresBottom: 48,
 } as const;

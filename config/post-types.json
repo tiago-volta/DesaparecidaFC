@@ -80,6 +80,16 @@
       "captionKey": "story_classificacao",
       "when": "após cada jornada",
       "dataExample": "data/exemplo-classificacao-grupo-b.json"
+    },
+    "recrutamento_guarda_redes": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "StoryRecrutamento",
+      "format": "1080x1920",
+      "fields": ["epoca", "headline", "posicao", "contacto"],
+      "captionKey": "story_recrutamento_guarda_redes",
+      "when": "evergreen · quando falta guarda-redes",
+      "dataExample": "data/exemplo-recrutamento-guarda-redes.json"
     }
   },
   "ideas_futuras": [

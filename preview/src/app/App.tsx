@@ -7,6 +7,7 @@ import { FeedMatchday } from "./components/FeedMatchday";
 import { FeedResultado, parseMarcadores } from "./components/FeedResultado";
 import { FeedClassificacao } from "./components/FeedClassificacao";
 import { StoryClassificacao } from "./components/StoryClassificacao";
+import { StoryRecrutamento } from "./components/StoryRecrutamento";
 import { FeedCanvas } from "./feed-canvas";
 import { logoAdversario, logoLigaApmf } from "./feed-assets";
 import { normalizeClassificacao, type ClassificacaoData } from "./classificacao-types";
@@ -29,9 +30,10 @@ type Tab =
   | "story-convocados"
   | "story-classificacao"
   | "plantel-capa"
-  | "plantel-jogador";
+  | "plantel-jogador"
+  | "story-recrutamento";
 type PhotoId = "huddle" | "plantel" | "bancada";
-type TabGroup = "feed" | "jogo" | "plantel";
+type TabGroup = "feed" | "jogo" | "plantel" | "club";
 
 interface Jogador {
   numero: string;
@@ -48,6 +50,7 @@ const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
   { id: "story-classificacao", label: "CLASSIFICAÇÃO", desc: "Story após jornada · stats em data/exemplo-classificacao-grupo-b.json", group: "jogo" },
   { id: "plantel-capa", label: "PLANTEL CAPA", desc: "Abertura da campanha — novo equipamento 25/26", group: "plantel" },
   { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
+  { id: "story-recrutamento", label: "RECRUTAMENTO", desc: "Story de recrutamento · guarda-redes", group: "club" },
 ];
 
 const EXPORT_FILENAMES: Record<Tab, string> = {
@@ -59,11 +62,13 @@ const EXPORT_FILENAMES: Record<Tab, string> = {
   "story-classificacao": "classificacao.png",
   "plantel-capa": "plantel-capa.png",
   "plantel-jogador": "jogador.png",
+  "story-recrutamento": "recrutamento-guarda-redes.png",
 };
 const TAB_ACCENT: Record<TabGroup, string> = {
   feed: "#046A38",
   jogo: "#0a4d28",
   plantel: "#046A38",
+  club: "#4ADE80",
 };
 
 const PHOTOS: { id: PhotoId; label: string; src: string }[] = [
@@ -97,6 +102,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("feed-matchday");
   const [photoId, setPhotoId] = useState<PhotoId>("huddle");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const resultadoFotoInputRef = useRef<HTMLInputElement>(null);
   const previewFrameRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
 
@@ -118,7 +124,12 @@ export default function App() {
       : 0
   );
   const [jogadorFotoUpload, setJogadorFotoUpload] = useState<string | undefined>();
+  const [resultadoFotoUpload, setResultadoFotoUpload] = useState<string | undefined>();
   const [posicaoOverrides, setPosicaoOverrides] = useState<Record<string, string>>({});
+
+  const [recrutamentoHeadline, setRecrutamentoHeadline] = useState("PROCURAMOS");
+  const [recrutamentoPosicao, setRecrutamentoPosicao] = useState("GUARDA-REDES");
+  const [recrutamentoContacto, setRecrutamentoContacto] = useState("@desaparecidafc");
 
   const selectedJogador = plantel.jogadores[jogadorIdx] ?? plantel.jogadores[0];
   const jogadorKey = selectedJogador
@@ -128,12 +139,19 @@ export default function App() {
     posicaoOverrides[jogadorKey] ?? selectedJogador?.posicao ?? "";
   const jogadorFoto = jogadorFotoUpload ?? fotoPlantelParaJogador(selectedJogador);
   const selectedPhoto = PHOTOS.find((p) => p.id === photoId)?.src ?? fotoHuddle;
+  const resultadoFoto = resultadoFotoUpload ?? selectedPhoto;
 
   useEffect(() => {
     return () => {
       if (jogadorFotoUpload?.startsWith("blob:")) URL.revokeObjectURL(jogadorFotoUpload);
     };
   }, [jogadorFotoUpload]);
+
+  useEffect(() => {
+    return () => {
+      if (resultadoFotoUpload?.startsWith("blob:")) URL.revokeObjectURL(resultadoFotoUpload);
+    };
+  }, [resultadoFotoUpload]);
 
   const players = playersRaw
     .split("\n")
@@ -169,6 +187,14 @@ export default function App() {
   function handleFotoUpload(file: File | undefined) {
     if (!file) return;
     setJogadorFotoUpload((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+      return URL.createObjectURL(file);
+    });
+  }
+
+  function handleResultadoFotoUpload(file: File | undefined) {
+    if (!file) return;
+    setResultadoFotoUpload((prev) => {
       if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
       return URL.createObjectURL(file);
     });
@@ -335,7 +361,7 @@ export default function App() {
                   golosDfc={Number(golosDfc) || 0}
                   golosAdversario={Number(golosAdversario) || 0}
                   marcadores={marcadores}
-                  fotoJogo={selectedPhoto}
+                  fotoJogo={resultadoFoto}
                   homeLogo={escudo}
                   awayLogo={awayLogo}
                   leagueLogo={logoLigaApmf}
@@ -372,6 +398,15 @@ export default function App() {
                 posicao={jogadorPosicao}
                 foto={jogadorFoto}
                 escudo={escudo}
+              />
+            )}
+            {tab === "story-recrutamento" && (
+              <StoryRecrutamento
+                epoca={season}
+                headlinePrefix={recrutamentoHeadline}
+                posicao={recrutamentoPosicao}
+                contacto={recrutamentoContacto}
+                homeLogo={escudo}
               />
             )}
           </div>
@@ -468,13 +503,25 @@ export default function App() {
                         <button
                           key={p.id}
                           type="button"
-                          onClick={() => setPhotoId(p.id)}
+                          onClick={() => {
+                            setPhotoId(p.id);
+                            setResultadoFotoUpload(undefined);
+                          }}
                           style={{
                             padding: "8px 12px",
                             borderRadius: "6px",
-                            border: photoId === p.id ? "1px solid #0a4d28" : "1px solid rgba(255,255,255,0.1)",
-                            background: photoId === p.id ? "rgba(10,77,40,0.25)" : "rgba(255,255,255,0.05)",
-                            color: photoId === p.id ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                            border:
+                              photoId === p.id && !resultadoFotoUpload
+                                ? "1px solid #0a4d28"
+                                : "1px solid rgba(255,255,255,0.1)",
+                            background:
+                              photoId === p.id && !resultadoFotoUpload
+                                ? "rgba(10,77,40,0.25)"
+                                : "rgba(255,255,255,0.05)",
+                            color:
+                              photoId === p.id && !resultadoFotoUpload
+                                ? "#4ADE80"
+                                : "rgba(255,255,255,0.5)",
                             fontFamily: "'Barlow Condensed', sans-serif",
                             fontWeight: 700,
                             fontSize: "12px",
@@ -487,16 +534,79 @@ export default function App() {
                           {p.label}
                         </button>
                       ))}
+                      <input
+                        ref={resultadoFotoInputRef}
+                        type="file"
+                        accept="image/*"
+                        style={{ display: "none" }}
+                        onChange={(e) => {
+                          handleResultadoFotoUpload(e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => resultadoFotoInputRef.current?.click()}
+                        style={{
+                          padding: "8px 12px",
+                          borderRadius: "6px",
+                          border: resultadoFotoUpload
+                            ? "1px solid #0a4d28"
+                            : "1px solid rgba(255,255,255,0.1)",
+                          background: resultadoFotoUpload
+                            ? "rgba(10,77,40,0.25)"
+                            : "rgba(255,255,255,0.05)",
+                          color: resultadoFotoUpload ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                          fontFamily: "'Barlow Condensed', sans-serif",
+                          fontWeight: 700,
+                          fontSize: "12px",
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          cursor: "pointer",
+                          textAlign: "left",
+                        }}
+                      >
+                        {resultadoFotoUpload ? "Foto carregada ✓" : "Carregar foto do jogo…"}
+                      </button>
                     </div>
                   </div>
                 </>
               )}
 
-              {(tab === "plantel-capa" || tab === "plantel-jogador") && (
+              {(tab === "plantel-capa" || tab === "plantel-jogador" || tab === "story-recrutamento") && (
                 <div>
                   <label style={labelStyle}>Época</label>
                   <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
                 </div>
+              )}
+
+              {tab === "story-recrutamento" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Título (linha 1)</label>
+                    <input
+                      style={inputStyle}
+                      value={recrutamentoHeadline}
+                      onChange={(e) => setRecrutamentoHeadline(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Posição</label>
+                    <input
+                      style={inputStyle}
+                      value={recrutamentoPosicao}
+                      onChange={(e) => setRecrutamentoPosicao(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Contacto</label>
+                    <input
+                      style={inputStyle}
+                      value={recrutamentoContacto}
+                      onChange={(e) => setRecrutamentoContacto(e.target.value)}
+                    />
+                  </div>
+                </>
               )}
 
               {tab === "plantel-jogador" && (

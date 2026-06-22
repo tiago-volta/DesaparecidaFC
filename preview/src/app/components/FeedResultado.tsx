@@ -31,22 +31,18 @@ interface FeedResultadoProps {
   leagueLogo?: string;
 }
 
-function BallIcon() {
+function GolIcon() {
   return (
-    <svg
-      width={FEED_TYPO.marcadorBall}
-      height={FEED_TYPO.marcadorBall}
-      viewBox="0 0 24 24"
-      fill="none"
-      style={{ flexShrink: 0 }}
+    <span
+      aria-hidden
+      style={{
+        fontSize: FEED_TYPO.marcadorBall,
+        lineHeight: 1,
+        flexShrink: 0,
+      }}
     >
-      <circle cx="12" cy="12" r="10" stroke={KIT.branco} strokeWidth="1.5" />
-      <path
-        d="M12 2a10 10 0 000 20M2 12h20M5 5l14 14M19 5L5 19"
-        stroke={KIT.branco}
-        strokeWidth="1"
-      />
-    </svg>
+      ⚽
+    </span>
   );
 }
 
@@ -67,7 +63,6 @@ export function FeedResultado({
 
   return (
     <FeedRoot>
-      {/* Foto full-bleed — ocupa todo o canvas (como no Canva) */}
       {fotoJogo && (
         <img
           src={fotoJogo}
@@ -85,20 +80,21 @@ export function FeedResultado({
         />
       )}
 
-      {/* Fade mínimo no topo — só para legibilidade do header */}
+      {/* Fade curto no topo — legibilidade do header, sem faixa branca grande */}
       <div
         style={{
           position: "absolute",
           top: 0,
           left: photoLeft,
           width: photoWidth,
-          height: 160,
+          height: 200,
           zIndex: 1,
           background: `linear-gradient(to bottom,
             ${KIT.offWhite} 0px,
-            ${KIT.offWhite} 50px,
-            rgba(247,247,245,0.4) 120px,
-            transparent 160px)`,
+            ${KIT.offWhite} 48px,
+            rgba(247,247,245,0.55) 110px,
+            rgba(247,247,245,0.15) 160px,
+            transparent 200px)`,
           pointerEvents: "none",
         }}
       />
@@ -158,17 +154,18 @@ export function FeedResultado({
         />
       </FeedZone>
 
-      {/* Marcadores */}
       <div
         style={{
           position: "absolute",
-          bottom: 48,
+          bottom: FEED_LAYOUT.resultadoMarcadoresBottom,
           left: FEED_CONTENT_LEFT,
           width: FEED_CONTENT_WIDTH,
           zIndex: 4,
           display: "flex",
-          justifyContent: "space-between",
+          flexWrap: "wrap",
+          justifyContent: "center",
           alignItems: "center",
+          gap: "12px 24px",
           padding: "0 8px",
         }}
       >
@@ -182,8 +179,6 @@ export function FeedResultado({
               color: KIT.branco,
               textTransform: "uppercase",
               opacity: 0.7,
-              width: "100%",
-              textAlign: "center",
             }}
           >
             Marcadores
@@ -192,7 +187,7 @@ export function FeedResultado({
           marcadores.map((m, i) => (
             <div key={`${m.numero}-${i}`} style={{ display: "flex", alignItems: "center", gap: 6 }}>
               {Array.from({ length: m.golos }).map((_, gi) => (
-                <BallIcon key={gi} />
+                <GolIcon key={gi} />
               ))}
               <span
                 style={{

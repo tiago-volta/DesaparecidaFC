@@ -31,6 +31,7 @@ def main() -> None:
     parser.add_argument("tipo", choices=[
         "matchday", "resultado_vitoria", "resultado_derrota",
         "story_convocados", "story_dia_jogo", "story_plantel_jogador",
+        "story_recrutamento_guarda_redes",
     ])
     parser.add_argument("--data", type=Path, help="Ficheiro JSON com os campos do post")
     args = parser.parse_args()
