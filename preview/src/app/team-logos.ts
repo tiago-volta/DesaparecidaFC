@@ -30,6 +30,18 @@ const SLUG_ALIASES: Record<string, string> = {
   "g-d-u-al-espadal": "gdu-al-espadal",
   "mocidade-sangemil-s-a": "mocidade-sangemil",
   "msgac": "mocidade-sangemil",
+  "squadra-04": "squadrazzurra-04",
+  "squadrazzurra": "squadrazzurra-04",
+  "beltic-fc": "beltic-futebol-clube",
+  "celtic-fc": "beltic-futebol-clube",
+  "celtic-futebol-clube": "beltic-futebol-clube",
+  "duas-ilhas": "fc-duas-ilhas",
+  "g-d-c-s-santo-eugenio": "gdcs-santo-eugenio",
+  "maestros-f-f-c": "maestros-ffc",
+  "mar-e-pinhal": "mar-e-pinhal-fc",
+  "finino-fc": "fino-fc",
+  "rodelo-fc": "rodolelo-fc",
+  "rodelo": "rodolelo-fc",
 };
 
 export { logoLigaApmf };

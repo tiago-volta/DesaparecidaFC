@@ -106,11 +106,11 @@ export function FeedTitle({
   );
 }
 
-function MetaRule() {
+function MetaRule({ dark = false }: { dark?: boolean }) {
   return (
     <div style={{ display: "flex", gap: 56, margin: "18px 0" }}>
-      <div style={{ flex: 1, height: 1, background: "rgba(4, 106, 56, 0.22)" }} />
-      <div style={{ flex: 1, height: 1, background: "rgba(4, 106, 56, 0.22)" }} />
+      <div style={{ flex: 1, height: 1, background: dark ? "rgba(255,255,255,0.15)" : "rgba(4, 106, 56, 0.22)" }} />
+      <div style={{ flex: 1, height: 1, background: dark ? "rgba(255,255,255,0.15)" : "rgba(4, 106, 56, 0.22)" }} />
     </div>
   );
 }
@@ -149,6 +149,7 @@ export function FeedMetaRow({
   iconSize = 28,
   labelFontSize = 13,
   valueFontSize = 17,
+  dark = false,
 }: {
   dia: string;
   hora: string;
@@ -156,13 +157,14 @@ export function FeedMetaRow({
   iconSize?: number;
   labelFontSize?: number;
   valueFontSize?: number;
+  dark?: boolean;
 }) {
   const labelStyle: React.CSSProperties = {
     fontFamily: "'Barlow Condensed', sans-serif",
     fontSize: labelFontSize,
     fontWeight: 700,
     letterSpacing: "0.14em",
-    color: KIT.verde,
+    color: dark ? "#4ADE80" : KIT.verde,
     textTransform: "uppercase",
   };
 
@@ -171,7 +173,7 @@ export function FeedMetaRow({
     fontSize: valueFontSize,
     fontWeight: 800,
     letterSpacing: "0.04em",
-    color: KIT.preto,
+    color: dark ? "rgba(255,255,255,0.92)" : KIT.preto,
     textTransform: "uppercase",
     marginTop: 4,
   };
@@ -184,11 +186,11 @@ export function FeedMetaRow({
 
   return (
     <div style={{ width: "100%" }}>
-      <MetaRule />
+      <MetaRule dark={dark} />
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, padding: "8px 0" }}>
         {cols.map(({ icon: Icon, label, value }) => (
           <div key={label} style={{ textAlign: "center" }}>
-            <div style={{ width: iconSize, height: iconSize, margin: "0 auto 10px" }}>
+            <div style={{ width: iconSize, height: iconSize, margin: "0 auto 10px", color: dark ? "#4ADE80" : undefined }}>
               <Icon />
             </div>
             <div style={labelStyle}>{label}</div>
@@ -196,12 +198,20 @@ export function FeedMetaRow({
           </div>
         ))}
       </div>
-      <MetaRule />
+      <MetaRule dark={dark} />
     </div>
   );
 }
 
-export function FeedFooterStripes({ dfcFontSize = 13 }: { dfcFontSize?: number }) {
+export function FeedFooterStripes({
+  dfcFontSize = 13,
+  dfcColor = KIT.verde,
+  stripeBlendMode = "lighten" as React.CSSProperties["mixBlendMode"],
+}: {
+  dfcFontSize?: number;
+  dfcColor?: string;
+  stripeBlendMode?: React.CSSProperties["mixBlendMode"];
+}) {
   return (
     <div style={{ position: "absolute", bottom: 20, left: FEED_BORDER, right: FEED_BORDER, zIndex: 5 }}>
       <img
@@ -213,7 +223,7 @@ export function FeedFooterStripes({ dfcFontSize = 13 }: { dfcFontSize?: number }
           objectFit: "cover",
           objectPosition: "center",
           display: "block",
-          mixBlendMode: "lighten",
+          mixBlendMode: stripeBlendMode,
         }}
       />
       <div
@@ -222,7 +232,7 @@ export function FeedFooterStripes({ dfcFontSize = 13 }: { dfcFontSize?: number }
           fontSize: dfcFontSize,
           fontWeight: 700,
           letterSpacing: "0.22em",
-          color: KIT.verde,
+          color: dfcColor,
           textTransform: "uppercase",
           textAlign: "center",
           marginTop: 10,
@@ -395,9 +405,15 @@ export function FeedZone({
   );
 }
 
-export function FeedRoot({ children }: { children: React.ReactNode }) {
+export function FeedRoot({
+  children,
+  background = KIT.offWhite,
+}: {
+  children: React.ReactNode;
+  background?: string;
+}) {
   return (
-    <div style={feedRootStyle}>
+    <div style={{ ...feedRootStyle, background }}>
       <FeedSideBorders />
       {children}
     </div>

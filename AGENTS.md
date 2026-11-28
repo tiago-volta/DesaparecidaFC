@@ -17,13 +17,20 @@
 | Foto corporização | `assets/photos/equipa-huddle.jpeg` |
 | Foto plantel | `assets/photos/plantel-grupo.jpeg` |
 | Foto bancada | `assets/photos/bancada.jpeg` |
+| Foto jogo noite (banco) | `assets/photos/jogo-noite-banco.png` |
+| Foto banco de jogo | `assets/photos/banco-jogo.png` |
+| Foto ação em jogo | `assets/photos/acao-ferro.png` |
 | Logo adversário | `assets/logos/<slug>.png` |
 
-Logos Grupo B (2025/26): `blue-army`, `olympique-da-invicta`, `gdu-al-espadal`, `old-boys-united`, `mocidade-sangemil`.
+Logos Grupo B (2025/26): `blue-army`, `olympique-da-invicta`, `gdu-al-espadal`, `old-boys-united`, `mocidade-sangemil`. Taça: `squadrazzurra-04`.
+
+Liga de inverno: `beltic-futebol-clube`, `fc-duas-ilhas`, `fino-fc`, `gdcs-santo-eugenio`, `maestros-ffc`, `mar-e-pinhal-fc`, `rodolelo-fc`, `santo-eugenio-fc`, `v-legacy`.
 
 ## Plantel
 
 Fonte: `data/plantel-2025-2026.json`
+
+Afonso usa o #16 (antes #67). Não alterar números em conteúdos já publicados.
 
 Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadores.
 
@@ -34,6 +41,8 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 | Tipo | Template |
 |------|----------|
 | Matchday | `templates/feed/approved/matchday.png` |
+| Matchday taça | `FeedMatchdayTaca` (tab **TAÇA** · variantes classic/photo/block) |
+| Eliminação taça | `FeedEliminadosTaca` (tab **ELIM. TAÇA** · pós-jogo eliminatória) |
 | Resultado | `templates/feed/approved/resultado.png` |
 
 ### Feed (preview app)
@@ -41,6 +50,7 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 | Tipo | Componente | Quando |
 |------|------------|--------|
 | Classificação | `FeedClassificacao` | Fim de época (post feed) |
+| Grupo inverno | `FeedGrupoInverno` | Sorteio / anúncio do grupo |
 
 ### Stories (preview app)
 
@@ -48,24 +58,36 @@ Ao gerar convocados, parte desta lista e remove ausentes. Não inventar jogadore
 |------|------------|--------|
 | Convocados | `StoryConvocados` | Véspera / manhã do jogo |
 | Classificação | `StoryClassificacao` | Após cada jornada |
+| Golos (capa) | `StoryGolosJornada` | Capa antes dos vídeos dos golos |
 | Dia de jogo | `StoryDiaDeJogo` | Dia do jogo |
 | Plantel capa | `StoryPlantelCapa` | Campanha plantel |
 | Plantel jogador | `StoryJogadorAnuncio` | Anúncio individual |
 | Recrutamento GR | `StoryRecrutamento` | Evergreen · falta guarda-redes |
+| Amigável | `StoryAmigavel` | Pedir adversário para jogo treino |
 
 Dados classificação: `data/exemplo-classificacao-grupo-b.json`
 
 Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 
+## Captions / legendas
+
+- Voz: **`templates/VOICE.md`** (ler sempre antes de escrever)
+- Templates: `templates/captions.json` (base — adaptar ao jogo)
+- Skill: `.cursor/skills/desaparecida-captions`
+- Não usar tom Canva (“Todos juntos”, “Força Desaparecida”, headers com emoji)
+
 ## Workflow
 
 1. Confirmar dados do jogo.
 2. **Convocados:** plantel → remover ausentes → preview → export.
-3. **Feed:** Canva → export → caption.
+3. **Feed:** preview/Canva → export → caption (seguir `VOICE.md`).
 4. **Classificação story:** atualizar JSON → tab CLASSIFICAÇÃO (jogo) → export PNG.
 5. **Classificação feed:** fim de época → tab CLASS. FEED → export PNG.
 6. **Story dia de jogo:** escolher foto → preview → export.
 7. **Recrutamento:** tab RECRUTAMENTO → ajustar campos → export → caption `story_recrutamento_guarda_redes`.
+8. **Golos:** tab GOLOS → export capa → publicar → vídeos dos golos em stories seguintes **sem template**.
+9. **Amigável:** tab AMIGÁVEL → quando / hora / local → export → caption `story_amigavel`.
+10. **Grupo inverno:** tab GRUPO INVERNO → export PNG → caption `grupo_liga_inverno`.
 
 ## Catálogo
 

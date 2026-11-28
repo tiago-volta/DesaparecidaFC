@@ -4,10 +4,15 @@ import { StoryConvocados } from "./components/StoryConvocados";
 import { StoryPlantelCapa } from "./components/StoryPlantelCapa";
 import { StoryJogadorAnuncio } from "./components/StoryJogadorAnuncio";
 import { FeedMatchday } from "./components/FeedMatchday";
+import { FeedMatchdayTaca, type FeedBgTone, type TacaVariant } from "./components/FeedMatchdayTaca";
+import { FeedEliminadosTaca } from "./components/FeedEliminadosTaca";
 import { FeedResultado, parseMarcadores } from "./components/FeedResultado";
 import { FeedClassificacao } from "./components/FeedClassificacao";
+import { FeedGrupoInverno } from "./components/FeedGrupoInverno";
 import { StoryClassificacao } from "./components/StoryClassificacao";
 import { StoryRecrutamento } from "./components/StoryRecrutamento";
+import { StoryGolosJornada } from "./components/StoryGolosJornada";
+import { StoryAmigavel } from "./components/StoryAmigavel";
 import { FeedCanvas } from "./feed-canvas";
 import { logoAdversario, logoLigaApmf } from "./feed-assets";
 import { normalizeClassificacao, type ClassificacaoData } from "./classificacao-types";
@@ -16,23 +21,35 @@ import escudo from "@assets/club/escudo-transparente.png";
 import fotoHuddle from "@assets/photos/equipa-huddle.jpeg";
 import fotoPlantel from "@assets/photos/plantel-grupo.jpeg";
 import fotoBancada from "@assets/photos/bancada.jpeg";
+import fotoJogoNoiteBanco from "@assets/photos/jogo-noite-banco.png";
+import fotoAcaoFerro from "@assets/photos/acao-ferro.png";
+import fotoBancoJogo from "@assets/photos/banco-jogo.png";
+import fotoPlantelBaliza from "@assets/photos/plantel-baliza.png";
 import fotoTiago from "@assets/plantel-anuncio/photos/4-tiago.png";
 import plantel from "@data/plantel-2025-2026.json";
 import classificacaoExemplo from "@data/exemplo-classificacao-grupo-b.json";
+import ligaInvernoExemplo from "@data/exemplo-liga-inverno.json";
+import tacaExemplo from "@data/exemplo-taca-apmf.json";
+import tacaEliminadosExemplo from "@data/exemplo-taca-eliminados.json";
 
 const CLASSIFICACAO_DATA = normalizeClassificacao(classificacaoExemplo as ClassificacaoData);
 
 type Tab =
   | "feed-matchday"
+  | "feed-taca"
+  | "feed-taca-eliminados"
   | "feed-resultado"
   | "feed-classificacao"
+  | "feed-grupo-inverno"
   | "story-dia"
   | "story-convocados"
   | "story-classificacao"
   | "plantel-capa"
   | "plantel-jogador"
-  | "story-recrutamento";
-type PhotoId = "huddle" | "plantel" | "bancada";
+  | "story-recrutamento"
+  | "story-golos"
+  | "story-amigavel";
+type PhotoId = "huddle" | "plantel" | "bancada" | "jogo-noite-banco" | "acao-ferro" | "banco-jogo" | "plantel-baliza";
 type TabGroup = "feed" | "jogo" | "plantel" | "club";
 
 interface Jogador {
@@ -43,26 +60,36 @@ interface Jogador {
 
 const TABS: { id: Tab; label: string; desc: string; group: TabGroup }[] = [
   { id: "feed-matchday", label: "MATCHDAY", desc: "Post feed pré-jogo · 1080×1350", group: "feed" },
+  { id: "feed-taca", label: "TAÇA", desc: "Pré-jogo taça · layout matchday + fundos · 1080×1350", group: "feed" },
+  { id: "feed-taca-eliminados", label: "ELIM. TAÇA", desc: "Eliminação taça · 1080×1350", group: "feed" },
   { id: "feed-resultado", label: "RESULTADO", desc: "Post feed pós-jogo · 1080×1350", group: "feed" },
   { id: "feed-classificacao", label: "CLASS. FEED", desc: "Post feed · fim de época · 1080×1350", group: "feed" },
+  { id: "feed-grupo-inverno", label: "GRUPO INVERNO", desc: "Grupo da Proliga · post feed 1080×1350", group: "feed" },
   { id: "story-dia", label: "DIA DE JOGO", desc: "Story para o dia do jogo", group: "jogo" },
   { id: "story-convocados", label: "CONVOCADOS", desc: "Lista de convocados para story", group: "jogo" },
   { id: "story-classificacao", label: "CLASSIFICAÇÃO", desc: "Story após jornada · stats em data/exemplo-classificacao-grupo-b.json", group: "jogo" },
+  { id: "story-golos", label: "GOLOS", desc: "Capa da sequência de golos · vídeos a seguir sem template", group: "jogo" },
   { id: "plantel-capa", label: "PLANTEL CAPA", desc: "Abertura da campanha — novo equipamento 25/26", group: "plantel" },
   { id: "plantel-jogador", label: "JOGADOR", desc: "Anúncio individual com foto, número e nome", group: "plantel" },
   { id: "story-recrutamento", label: "RECRUTAMENTO", desc: "Story de recrutamento · guarda-redes", group: "club" },
+  { id: "story-amigavel", label: "AMIGÁVEL", desc: "Procurar adversário para jogo treino · 1080×1920", group: "club" },
 ];
 
 const EXPORT_FILENAMES: Record<Tab, string> = {
   "feed-matchday": "matchday.png",
+  "feed-taca": "matchday-taca-classic.png",
+  "feed-taca-eliminados": "eliminados-taca.png",
   "feed-resultado": "resultado.png",
   "feed-classificacao": "classificacao-feed.png",
+  "feed-grupo-inverno": "grupo-inverno.png",
   "story-dia": "dia-de-jogo.png",
   "story-convocados": "convocados.png",
   "story-classificacao": "classificacao.png",
   "plantel-capa": "plantel-capa.png",
   "plantel-jogador": "jogador.png",
   "story-recrutamento": "recrutamento-guarda-redes.png",
+  "story-golos": "golos-jornada.png",
+  "story-amigavel": "amigavel.png",
 };
 const TAB_ACCENT: Record<TabGroup, string> = {
   feed: "#046A38",
@@ -75,6 +102,10 @@ const PHOTOS: { id: PhotoId; label: string; src: string }[] = [
   { id: "huddle", label: "Corporização", src: fotoHuddle },
   { id: "plantel", label: "Plantel", src: fotoPlantel },
   { id: "bancada", label: "Bancada", src: fotoBancada },
+  { id: "jogo-noite-banco", label: "Jogo noite · banco", src: fotoJogoNoiteBanco },
+  { id: "banco-jogo", label: "Banco de jogo", src: fotoBancoJogo },
+  { id: "acao-ferro", label: "Ação em jogo", src: fotoAcaoFerro },
+  { id: "plantel-baliza", label: "Plantel na baliza", src: fotoPlantelBaliza },
 ];
 
 function plantelToRaw(jogadores: Jogador[]) {
@@ -106,15 +137,22 @@ export default function App() {
   const previewFrameRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
 
-  const [jornada, setJornada] = useState("JORNADA 2");
-  const [season, setSeason] = useState(plantel.epoca);
-  const [adversario, setAdversario] = useState("OLYMPIQUE DA INVICTA");
-  const [hora, setHora] = useState("20:00");
-  const [local, setLocal] = useState("D7 PEDROUÇOS");
-  const [dia, setDia] = useState("14/06");
-  const [golosDfc, setGolosDfc] = useState("5");
-  const [golosAdversario, setGolosAdversario] = useState("0");
-  const [marcadoresRaw, setMarcadoresRaw] = useState("4 TIAGO 3\n9 JAIME 1\n7 RICARDO 1");
+  const [jornada, setJornada] = useState("JORNADA 1");
+  const [season, setSeason] = useState("2026/2027");
+  const [adversario, setAdversario] = useState("RODOLELO FC");
+  const [hora, setHora] = useState("18:00");
+  const [local, setLocal] = useState("COMPLEXO DA BATARIA");
+  const [dia, setDia] = useState("04/10");
+  const [tacaVariant, setTacaVariant] = useState<TacaVariant>("classic");
+  const [tacaBgTone, setTacaBgTone] = useState<FeedBgTone>("verde");
+  const [tacaCompeticao, setTacaCompeticao] = useState(tacaExemplo.competicao);
+  const [tacaFase, setTacaFase] = useState(tacaExemplo.fase);
+  const [tacaTagline, setTacaTagline] = useState(tacaExemplo.tagline ?? "UMA TAÇA · UM OBJETIVO");
+  const [tacaElimMarcadoresRaw, setTacaElimMarcadoresRaw] = useState(tacaEliminadosExemplo.marcadores);
+  const [tacaElimTagline, setTacaElimTagline] = useState(tacaEliminadosExemplo.tagline);
+  const [golosDfc, setGolosDfc] = useState("2");
+  const [golosAdversario, setGolosAdversario] = useState("4");
+  const [marcadoresRaw, setMarcadoresRaw] = useState("9 RICARDO 1\n11 RAFA 1");
   const [playersRaw, setPlayersRaw] = useState(plantelToRaw(plantel.jogadores));
   const [classificacaoJornada, setClassificacaoJornada] = useState(String(CLASSIFICACAO_DATA.jornada));
 
@@ -130,6 +168,10 @@ export default function App() {
   const [recrutamentoHeadline, setRecrutamentoHeadline] = useState("PROCURAMOS");
   const [recrutamentoPosicao, setRecrutamentoPosicao] = useState("GUARDA-REDES");
   const [recrutamentoContacto, setRecrutamentoContacto] = useState("@desaparecidafc");
+  const [amigavelQuando, setAmigavelQuando] = useState("Sábado à noite");
+  const [amigavelHora, setAmigavelHora] = useState("");
+  const [amigavelLocal, setAmigavelLocal] = useState("");
+  const [amigavelContacto, setAmigavelContacto] = useState("@desaparecidafc");
 
   const selectedJogador = plantel.jogadores[jogadorIdx] ?? plantel.jogadores[0];
   const jogadorKey = selectedJogador
@@ -205,7 +247,12 @@ export default function App() {
     : "";
 
   const isFeed =
-    tab === "feed-matchday" || tab === "feed-resultado" || tab === "feed-classificacao";
+    tab === "feed-matchday" ||
+    tab === "feed-taca" ||
+    tab === "feed-taca-eliminados" ||
+    tab === "feed-resultado" ||
+    tab === "feed-classificacao" ||
+    tab === "feed-grupo-inverno";
 
   const storyClassificacaoData: ClassificacaoData = {
     ...CLASSIFICACAO_DATA,
@@ -213,6 +260,7 @@ export default function App() {
   };
 
   const marcadores = parseMarcadores(marcadoresRaw);
+  const tacaElimMarcadores = parseMarcadores(tacaElimMarcadoresRaw);
   const awayLogo = logoAdversario(adversario);
 
   async function handleExport() {
@@ -221,6 +269,12 @@ export default function App() {
 
     const exportSize = isFeed ? FEED_EXPORT : STORY_EXPORT;
     let filename = EXPORT_FILENAMES[tab];
+    if (tab === "feed-taca") {
+      filename =
+        tacaVariant === "classic"
+          ? `matchday-taca-${tacaBgTone}.png`
+          : `matchday-taca-${tacaVariant}.png`;
+    }
     if (tab === "plantel-jogador" && selectedJogador) {
       filename = `jogador-${selectedJogador.numero}-${slugNome(selectedJogador.nome)}.png`;
     }
@@ -285,7 +339,10 @@ export default function App() {
           {TABS.map((t) => (
             <button
               key={t.id}
-              onClick={() => setTab(t.id)}
+              onClick={() => {
+                setTab(t.id);
+                if (t.id === "story-amigavel") setPhotoId("jogo-noite-banco");
+              }}
               style={{
                 background: "none",
                 border: "none",
@@ -344,12 +401,52 @@ export default function App() {
                 />
               </FeedCanvas>
             )}
+            {tab === "feed-taca" && (
+              <FeedCanvas>
+                <FeedMatchdayTaca
+                  variant={tacaVariant}
+                  competicao={tacaCompeticao}
+                  fase={tacaFase}
+                  season={season}
+                  adversario={adversario}
+                  dia={dia}
+                  hora={hora}
+                  local={local}
+                  tagline={tacaTagline}
+                  bgTone={tacaBgTone}
+                  homeLogo={escudo}
+                  awayLogo={awayLogo}
+                  leagueLogo={logoLigaApmf}
+                  bgPhoto={selectedPhoto}
+                />
+              </FeedCanvas>
+            )}
+            {tab === "feed-taca-eliminados" && (
+              <FeedCanvas>
+                <FeedEliminadosTaca
+                  competicao={tacaCompeticao}
+                  fase={tacaFase}
+                  season={season}
+                  adversario={adversario}
+                  marcadores={tacaElimMarcadores}
+                  tagline={tacaElimTagline}
+                  homeLogo={escudo}
+                  awayLogo={awayLogo}
+                  leagueLogo={logoLigaApmf}
+                />
+              </FeedCanvas>
+            )}
             {tab === "story-classificacao" && (
               <StoryClassificacao data={storyClassificacaoData} leagueLogo={logoLigaApmf} homeLogo={escudo} />
             )}
             {tab === "feed-classificacao" && (
               <FeedCanvas>
                 <FeedClassificacao data={CLASSIFICACAO_DATA} leagueLogo={logoLigaApmf} />
+              </FeedCanvas>
+            )}
+            {tab === "feed-grupo-inverno" && (
+              <FeedCanvas>
+                <FeedGrupoInverno data={ligaInvernoExemplo} homeLogo={escudo} />
               </FeedCanvas>
             )}
             {tab === "feed-resultado" && (
@@ -409,6 +506,26 @@ export default function App() {
                 homeLogo={escudo}
               />
             )}
+            {tab === "story-golos" && (
+              <StoryGolosJornada
+                jornada={jornada}
+                season={season}
+                adversario={adversario}
+                homeLogo={escudo}
+                bgPhoto={selectedPhoto}
+              />
+            )}
+            {tab === "story-amigavel" && (
+              <StoryAmigavel
+                epoca={season}
+                quando={amigavelQuando}
+                hora={amigavelHora}
+                local={amigavelLocal}
+                contacto={amigavelContacto}
+                homeLogo={escudo}
+                bgPhoto={selectedPhoto}
+              />
+            )}
           </div>
         </div>
 
@@ -459,6 +576,173 @@ export default function App() {
                   <div>
                     <label style={labelStyle}>Adversário</label>
                     <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
+                  </div>
+                </>
+              )}
+
+              {tab === "feed-taca" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Variante</label>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                      {(
+                        [
+                          { id: "classic" as const, label: "A · Matchday (cor de fundo)" },
+                          { id: "photo" as const, label: "B · Foto escura" },
+                          { id: "block" as const, label: "C · Bloco verde" },
+                        ] as const
+                      ).map((v) => (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => setTacaVariant(v.id)}
+                          style={{
+                            padding: "8px 12px",
+                            borderRadius: "6px",
+                            border: tacaVariant === v.id ? "1px solid #0a4d28" : "1px solid rgba(255,255,255,0.1)",
+                            background: tacaVariant === v.id ? "rgba(10,77,40,0.25)" : "rgba(255,255,255,0.05)",
+                            color: tacaVariant === v.id ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                            fontFamily: "'Barlow Condensed', sans-serif",
+                            fontWeight: 700,
+                            fontSize: "12px",
+                            letterSpacing: "0.06em",
+                            textTransform: "uppercase",
+                            cursor: "pointer",
+                            textAlign: "left",
+                          }}
+                        >
+                          {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {tacaVariant === "classic" && (
+                    <div>
+                      <label style={labelStyle}>Cor de fundo</label>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        {(
+                          [
+                            { id: "light" as const, label: "Claro (off-white)" },
+                            { id: "verde" as const, label: "Verde escuro" },
+                            { id: "preto" as const, label: "Preto" },
+                          ] as const
+                        ).map((t) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setTacaBgTone(t.id)}
+                            style={{
+                              padding: "8px 12px",
+                              borderRadius: "6px",
+                              border: tacaBgTone === t.id ? "1px solid #0a4d28" : "1px solid rgba(255,255,255,0.1)",
+                              background: tacaBgTone === t.id ? "rgba(10,77,40,0.25)" : "rgba(255,255,255,0.05)",
+                              color: tacaBgTone === t.id ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                              fontFamily: "'Barlow Condensed', sans-serif",
+                              fontWeight: 700,
+                              fontSize: "12px",
+                              letterSpacing: "0.06em",
+                              textTransform: "uppercase",
+                              cursor: "pointer",
+                              textAlign: "left",
+                            }}
+                          >
+                            {t.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div>
+                    <label style={labelStyle}>Competição</label>
+                    <input style={inputStyle} value={tacaCompeticao} onChange={(e) => setTacaCompeticao(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Fase</label>
+                    <input style={inputStyle} value={tacaFase} onChange={(e) => setTacaFase(e.target.value)} placeholder="Eliminatória" />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Época</label>
+                    <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Adversário</label>
+                    <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Dia</label>
+                    <input style={inputStyle} value={dia} onChange={(e) => setDia(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Hora</label>
+                    <input style={inputStyle} value={hora} onChange={(e) => setHora(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Local</label>
+                    <input style={inputStyle} value={local} onChange={(e) => setLocal(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Tagline</label>
+                    <input style={inputStyle} value={tacaTagline} onChange={(e) => setTacaTagline(e.target.value)} />
+                  </div>
+                  {tacaVariant === "photo" && (
+                    <div>
+                      <label style={labelStyle}>Foto de fundo</label>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        {PHOTOS.map((p) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setPhotoId(p.id)}
+                            style={{
+                              padding: "8px 12px",
+                              borderRadius: "6px",
+                              border: photoId === p.id ? "1px solid #0a4d28" : "1px solid rgba(255,255,255,0.1)",
+                              background: photoId === p.id ? "rgba(10,77,40,0.25)" : "rgba(255,255,255,0.05)",
+                              color: photoId === p.id ? "#4ADE80" : "rgba(255,255,255,0.5)",
+                              fontFamily: "'Barlow Condensed', sans-serif",
+                              fontWeight: 700,
+                              fontSize: "12px",
+                              letterSpacing: "0.08em",
+                              textTransform: "uppercase",
+                              cursor: "pointer",
+                              textAlign: "left",
+                            }}
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {tab === "feed-taca-eliminados" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Competição</label>
+                    <input style={inputStyle} value={tacaCompeticao} onChange={(e) => setTacaCompeticao(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Fase</label>
+                    <input style={inputStyle} value={tacaFase} onChange={(e) => setTacaFase(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Adversário</label>
+                    <input style={inputStyle} value={adversario} onChange={(e) => setAdversario(e.target.value)} />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Marcadores (1 por linha)</label>
+                    <textarea
+                      style={{ ...inputStyle, minHeight: "72px", resize: "vertical" }}
+                      value={tacaElimMarcadoresRaw}
+                      onChange={(e) => setTacaElimMarcadoresRaw(e.target.value)}
+                      placeholder={"11 RAFA"}
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Tagline</label>
+                    <input style={inputStyle} value={tacaElimTagline} onChange={(e) => setTacaElimTagline(e.target.value)} />
                   </div>
                 </>
               )}
@@ -573,7 +857,7 @@ export default function App() {
                 </>
               )}
 
-              {(tab === "plantel-capa" || tab === "plantel-jogador" || tab === "story-recrutamento") && (
+              {(tab === "plantel-capa" || tab === "plantel-jogador" || tab === "story-recrutamento" || tab === "story-amigavel") && (
                 <div>
                   <label style={labelStyle}>Época</label>
                   <input style={inputStyle} value={season} onChange={(e) => setSeason(e.target.value)} />
@@ -604,6 +888,45 @@ export default function App() {
                       style={inputStyle}
                       value={recrutamentoContacto}
                       onChange={(e) => setRecrutamentoContacto(e.target.value)}
+                    />
+                  </div>
+                </>
+              )}
+
+              {tab === "story-amigavel" && (
+                <>
+                  <div>
+                    <label style={labelStyle}>Quando</label>
+                    <input
+                      style={inputStyle}
+                      value={amigavelQuando}
+                      onChange={(e) => setAmigavelQuando(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Hora (opcional)</label>
+                    <input
+                      style={inputStyle}
+                      value={amigavelHora}
+                      onChange={(e) => setAmigavelHora(e.target.value)}
+                      placeholder="21:00"
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Local (opcional)</label>
+                    <input
+                      style={inputStyle}
+                      value={amigavelLocal}
+                      onChange={(e) => setAmigavelLocal(e.target.value)}
+                      placeholder="Campo"
+                    />
+                  </div>
+                  <div>
+                    <label style={labelStyle}>Contacto</label>
+                    <input
+                      style={inputStyle}
+                      value={amigavelContacto}
+                      onChange={(e) => setAmigavelContacto(e.target.value)}
                     />
                   </div>
                 </>
@@ -680,7 +1003,7 @@ export default function App() {
                 </>
               )}
 
-              {(tab === "story-dia" || tab === "story-convocados") && (
+              {(tab === "story-dia" || tab === "story-convocados" || tab === "story-golos") && (
                 <>
                   <div>
                     <label style={labelStyle}>Jornada</label>
@@ -697,7 +1020,7 @@ export default function App() {
                 </>
               )}
 
-              {tab === "story-dia" && (
+              {(tab === "story-dia" || tab === "story-golos" || tab === "story-amigavel") && (
                 <>
                   <div>
                     <label style={labelStyle}>Foto de fundo</label>

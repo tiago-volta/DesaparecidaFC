@@ -27,10 +27,15 @@ DSF = 2
 
 TABS = [
     ("MATCHDAY", "matchday.png", OUTPUT_FEED, 1080, 1350),
+    ("TAÇA", "matchday-taca-classic.png", OUTPUT_FEED, 1080, 1350),
+    ("ELIM. TAÇA", "eliminados-taca.png", OUTPUT_FEED, 1080, 1350),
     ("RESULTADO", "resultado.png", OUTPUT_FEED, 1080, 1350),
+    ("GRUPO INVERNO", "grupo-inverno.png", OUTPUT_FEED, 1080, 1350),
     ("DIA DE JOGO", "dia-de-jogo.png", OUTPUT_STORIES, 1080, 1920),
     ("CONVOCADOS", "convocados.png", OUTPUT_STORIES, 1080, 1920),
     ("RECRUTAMENTO", "recrutamento-guarda-redes.png", OUTPUT_STORIES, 1080, 1920),
+    ("AMIGÁVEL", "amigavel.png", OUTPUT_STORIES, 1080, 1920),
+    ("GOLOS", "golos-jornada.png", OUTPUT_STORIES, 1080, 1920),
     ("PLANTEL CAPA", "plantel-capa.png", OUTPUT_STORIES, 1080, 1920),
 ]
 
@@ -153,6 +158,40 @@ def export_plantel_jogadores(page: Page) -> list[Path]:
     return exported
 
 
+def export_taca_variants(page: Page) -> list[Path]:
+    reset_frame(page)
+    page.get_by_role("button", name="TAÇA", exact=True).click()
+    page.wait_for_timeout(600)
+
+    exported: list[Path] = []
+
+    page.get_by_role("button", name="A · Matchday (cor de fundo)", exact=True).click()
+    page.wait_for_timeout(300)
+    for tone_label, tone_slug in [
+        ("Claro (off-white)", "light"),
+        ("Verde escuro", "verde"),
+        ("Preto", "preto"),
+    ]:
+        page.get_by_role("button", name=tone_label, exact=True).click()
+        page.wait_for_timeout(300)
+        prepare_frame(page, 1080, 1350)
+        target = save_frame_shot(page, OUTPUT_FEED / f"matchday-taca-{tone_slug}.png", 1080, 1350)
+        exported.append(target)
+
+    for label, filename in [
+        ("B · Foto escura", "matchday-taca-photo.png"),
+        ("C · Bloco verde", "matchday-taca-block.png"),
+    ]:
+        page.get_by_role("button", name=label, exact=True).click()
+        page.wait_for_timeout(400)
+        prepare_frame(page, 1080, 1350)
+        target = save_frame_shot(page, OUTPUT_FEED / filename, 1080, 1350)
+        exported.append(target)
+
+    reset_frame(page)
+    return exported
+
+
 def resolve_tabs(filter_arg: str | None) -> list[tuple[str, str, Path, int, int]]:
     if not filter_arg:
         return list(TABS)
@@ -160,12 +199,23 @@ def resolve_tabs(filter_arg: str | None) -> list[tuple[str, str, Path, int, int]
     key = filter_arg.strip().lower().replace("_", "-").replace(" ", "-")
     aliases = {
         "matchday": "MATCHDAY",
+        "taca": "TAÇA",
+        "taça": "TAÇA",
+        "matchday-taca": "TAÇA",
+        "eliminados-taca": "ELIM. TAÇA",
+        "elim-taca": "ELIM. TAÇA",
         "resultado": "RESULTADO",
+        "grupo-inverno": "GRUPO INVERNO",
+        "inverno": "GRUPO INVERNO",
         "dia-de-jogo": "DIA DE JOGO",
         "dia": "DIA DE JOGO",
         "convocados": "CONVOCADOS",
         "recrutamento": "RECRUTAMENTO",
         "guarda-redes": "RECRUTAMENTO",
+        "amigavel": "AMIGÁVEL",
+        "amigável": "AMIGÁVEL",
+        "golos": "GOLOS",
+        "golos-jornada": "GOLOS",
         "plantel-capa": "PLANTEL CAPA",
         "capa": "PLANTEL CAPA",
     }
@@ -202,6 +252,11 @@ def main() -> int:
 
         exported: list[Path] = []
         for label, filename, out_dir, px_w, px_h in tabs:
+            if label == "TAÇA":
+                for path in export_taca_variants(page):
+                    exported.append(path)
+                    print(f"  {path.relative_to(ROOT)}")
+                continue
             path = export_tab(page, label, filename, out_dir, px_w, px_h)
             exported.append(path)
             print(f"  {path.relative_to(ROOT)}")

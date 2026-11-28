@@ -1,0 +1,18 @@
+{
+  "tipo": "grupo_liga_inverno",
+  "competicao": "Proliga",
+  "epoca": "2026/2027",
+  "equipas": [
+    { "nome": "Desaparecida FC", "slug": "desaparecida-fc", "destaque": true },
+    { "nome": "Beltic FC", "slug": "beltic-futebol-clube" },
+    { "nome": "G.D.C.S. S. Eugénio", "slug": "gdcs-santo-eugenio" },
+    { "nome": "Maestros F.F.C.", "slug": "maestros-ffc" },
+    { "nome": "Mar e Pinhal FC", "slug": "mar-e-pinhal-fc" },
+    { "nome": "Rodolelo FC", "slug": "rodolelo-fc" },
+    { "nome": "Santo Eugénio FC", "slug": "santo-eugenio-fc" },
+    { "nome": "V Legacy", "slug": "v-legacy" },
+    { "nome": "Fino FC", "slug": "fino-fc" },
+    { "nome": "FC Duas Ilhas", "slug": "fc-duas-ilhas" }
+  ],
+  "lista": "Desaparecida FC\nBeltic Futebol Clube\nG.D.C.S. Santo Eugénio\nMaestros F.F.C.\nMar e Pinhal FC\nRodolelo FC\nSanto Eugénio FC\nV Legacy\nFino FC\nFC Duas Ilhas"
+}

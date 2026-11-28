@@ -29,9 +29,13 @@ def render(template_key: str, **fields: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Gera caption para posts do Desaparecida FC")
     parser.add_argument("tipo", choices=[
-        "matchday", "resultado_vitoria", "resultado_derrota",
+        "matchday", "matchday_taca", "resultado_vitoria", "resultado_derrota",
+        "resultado_taca_eliminados",
         "story_convocados", "story_dia_jogo", "story_plantel_jogador",
         "story_recrutamento_guarda_redes",
+        "story_golos_jornada",
+        "story_amigavel",
+        "grupo_liga_inverno",
     ])
     parser.add_argument("--data", type=Path, help="Ficheiro JSON com os campos do post")
     args = parser.parse_args()

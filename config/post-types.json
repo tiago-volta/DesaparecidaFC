@@ -8,7 +8,28 @@
       "locked": true,
       "fields": ["jornada", "epoca", "adversario", "data", "hora", "local", "logo_dfc", "logo_adversario", "logo_liga"],
       "captionKey": "matchday",
-      "when": "2-3 dias antes do jogo"
+      "when": "2-3 dias antes do jogo · campeonato"
+    },
+    "matchday_taca": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "FeedMatchdayTaca",
+      "variants": ["classic", "photo", "block"],
+      "format": "1080x1350",
+      "fields": ["competicao", "fase", "epoca", "adversario", "dia", "hora", "local", "tagline", "foto_fundo"],
+      "captionKey": "matchday_taca",
+      "when": "pré-jogo taça · 2-3 dias antes",
+      "dataExample": "data/exemplo-taca-apmf.json"
+    },
+    "resultado_taca_eliminados": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "FeedEliminadosTaca",
+      "format": "1080x1350",
+      "fields": ["competicao", "fase", "epoca", "adversario", "marcadores", "tagline"],
+      "captionKey": "resultado_taca_eliminados",
+      "when": "pós-jogo taça · eliminação",
+      "dataExample": "data/exemplo-taca-eliminados.json"
     },
     "resultado": {
       "status": "approved",
@@ -19,6 +40,16 @@
       "fields": ["jornada", "epoca", "golos_dfc", "golos_adversario", "marcadores", "foto_jogo", "logo_dfc", "logo_adversario"],
       "captionKeys": ["resultado_vitoria", "resultado_derrota"],
       "when": "logo após o jogo"
+    },
+    "grupo_liga_inverno": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "FeedGrupoInverno",
+      "format": "1080x1350",
+      "fields": ["competicao", "epoca", "equipas"],
+      "captionKey": "grupo_liga_inverno",
+      "when": "sorteio / anúncio do grupo da Proliga",
+      "dataExample": "data/exemplo-liga-inverno.json"
     },
     "classificacao": {
       "status": "prototype",
@@ -90,14 +121,34 @@
       "captionKey": "story_recrutamento_guarda_redes",
       "when": "evergreen · quando falta guarda-redes",
       "dataExample": "data/exemplo-recrutamento-guarda-redes.json"
+    },
+    "amigavel": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "StoryAmigavel",
+      "format": "1080x1920",
+      "fields": ["epoca", "quando", "hora", "local", "contacto", "foto_fundo"],
+      "captionKey": "story_amigavel",
+      "when": "quando precisamos de adversário para amigável",
+      "dataExample": "data/exemplo-amigavel.json"
+    },
+    "golos_jornada": {
+      "status": "ready",
+      "source": "preview-app",
+      "component": "StoryGolosJornada",
+      "format": "1080x1920",
+      "fields": ["jornada", "epoca", "adversario"],
+      "captionKey": "story_golos_jornada",
+      "when": "pós-jogo · capa antes dos vídeos dos golos (vídeos nativos, sem template)",
+      "dataExample": "data/exemplo-golos-jornada.json",
+      "workflow": [
+        "1. Exportar capa golos-jornada.png",
+        "2. Publicar story com a capa",
+        "3. Publicar cada vídeo de golo em story separada, sem overlay"
+      ]
     }
   },
   "ideas_futuras": [
-    {
-      "id": "story_golo",
-      "nome": "Golo!",
-      "descricao": "Story rápida quando marca — número, nome, minuto, placar parcial"
-    },
     {
       "id": "story_mvp",
       "nome": "Homem do jogo",

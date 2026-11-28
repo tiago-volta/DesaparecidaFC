@@ -1,11 +1,16 @@
 {
-  "matchday": "⚽ MATCHDAY | Jornada {jornada}\n{dia} às {hora} · {local}\n\nTodos juntos 💚🖤\n\n#DesaparecidaFC #MiniFootball #Jornada{jornada} #Porto",
-  "resultado_vitoria": "✅ VITÓRIA! {golos_dfc}-{golos_adversario}\nJornada {jornada} · vs {adversario}\n\nMarcadores: {marcadores}\n\nForça Desaparecida 💚\n\n#DesaparecidaFC #MiniFootball #Vitória",
-  "resultado_derrota": "Nem sempre é o nosso dia.\nCabeça erguida e a trabalhar para a próxima 💪\n\n#DesaparecidaFC #MiniFootball",
-  "story_convocados": "📋 Convocados para a Jornada {jornada}!\n{hora} · {local}\n\nVê a story 👆\n\n#DesaparecidaFC #MiniFootball",
-  "story_dia_jogo": "⚽ HOJE JOGAMOS!\n{hora} · {local}\n\nvs {adversario}\n\nVamos Desaparecida 💚🖤\n\n#DesaparecidaFC #DiaDeJogo",
-  "story_plantel_jogador": "🟢 NOVO EQUIPAMENTO · PLANTEL 25/26\n\n{nome} · #{numero}\n\n#DesaparecidaFC #Plantel2526 #MiniFootball",
-  "classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada} · {grupo}\n\nAssim está o {grupo} após a jornada {jornada}.\n\n#DesaparecidaFC #LigaVerão #MiniFootballPortugal #Classificação",
-  "story_classificacao": "📊 CLASSIFICAÇÃO · Jornada {jornada}\n\nAssim está o {grupo}.\n\n#DesaparecidaFC #LigaVerão #Classificação",
-  "story_recrutamento_guarda_redes": "🧤 Procuramos guarda-redes para a época {epoca}.\n\nManda DM 👇\n@desaparecidafc\n\n#DesaparecidaFC #Recrutamento #GuardaRedes #Porto"
+  "matchday": "Proliga. {jornada}.\n\n{dia} · {hora} · {local}\nvs {adversario}\n\nEles vêm. Nós já estamos. 💚🖤\n\n#DesaparecidaFC #Proliga #MiniFootball #Porto",
+  "matchday_taca": "{competicao}. {fase}.\n\n{dia} · {hora} · {local}\nvs {adversario}\n\nUma taça. Um objetivo. 💚🖤\n\n#DesaparecidaFC #TaçaPorto #MiniFootball",
+  "resultado_taca_eliminados": "Perdemos. Eliminados da {competicao}.\n\nvs {adversario}\n{fase}\n\nMas o #11 marcou.\nPara nós, isso já foi uma grande vitória.\n\nCabeça erguida. A liga continua 💚🖤\n\n#DesaparecidaFC #TaçaPorto #MiniFootball",
+  "resultado_vitoria": "{golos_dfc}-{golos_adversario}. Feito.\n\nvs {adversario} · Jornada {jornada}\n{marcadores}\n\nIsto sabe bem. 💚🖤\n\n#DesaparecidaFC #Proliga #MiniFootball #Porto",
+  "resultado_derrota": "Hoje não foi.\n\nvs {adversario}\n\nVolta na próxima. Sem drama. 💚🖤\n\n#DesaparecidaFC #Proliga #MiniFootball #Porto",
+  "story_convocados": "Os que entram amanhã.\n\n{hora} · {local}\n\n#DesaparecidaFC #Proliga #MiniFootball",
+  "story_dia_jogo": "Hoje.\n\n{hora} · {local}\nvs {adversario}\n\nVamos. 💚🖤\n\n#DesaparecidaFC #DiaDeJogo",
+  "story_plantel_jogador": "{nome} · #{numero}\n\nPlantel 25/26. Novo equipamento.\n\n#DesaparecidaFC #Plantel2526 #MiniFootball",
+  "classificacao": "Assim está o {grupo} depois da jornada {jornada}.\n\nOlhem para cima. 💚🖤\n\n#DesaparecidaFC #Proliga #MiniFootball #Porto",
+  "story_classificacao": "Tabela. Jornada {jornada}.\n\n{grupo}.\n\n#DesaparecidaFC #Proliga #Classificação",
+  "story_recrutamento_guarda_redes": "Falta-nos um guarda-redes.\nÉpoca {epoca}.\n\nSe és tu — DM\n@desaparecidafc\n\n#DesaparecidaFC #Recrutamento #GuardaRedes #Porto",
+  "story_golos_jornada": "Os golos da jornada {jornada}.\nA seguir nas stories.\n\n#DesaparecidaFC #MiniFootball #Golos",
+  "story_amigavel": "Queremos um amigável {quando}.\n\nTêm onze? DM\n{contacto}\n\n#DesaparecidaFC #Amigável #MiniFootball #Porto",
+  "grupo_liga_inverno": "Proliga. 26/27.\n\nDez equipas. Nós já cá estamos. O resto que se apresente.\n\nVemo-nos no campo 💚🖤\n\n#DesaparecidaFC #Proliga #MiniFootball #Porto"
 }

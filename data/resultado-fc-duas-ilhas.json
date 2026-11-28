@@ -1,0 +1,17 @@
+{
+  "competicao": "1ª Ép. ProLiga Porto · Série 1",
+  "jornada": "Jornada 3",
+  "epoca": "2026/2027",
+  "data": "2026-10-11",
+  "hora": "17:00",
+  "local": "Fut 7 - D7 Pedrouços",
+  "casa": "Desaparecida FC",
+  "fora": "FC Duas Ilhas",
+  "golos_dfc": 2,
+  "golos_adversario": 5,
+  "marcadores": "9 RICARDO 1\n17 DAVID 1",
+  "marcadores_minutos": [{"jogador": "Ricardo Nutting", "numero": 9, "minuto": 38}, {"jogador": "David Borges", "numero": 17, "minuto": 48}],
+  "mvp": "Ricardo Nutting",
+  "foto": "assets/photos/equipa-huddle.jpeg",
+  "fonte": "https://apminifootball.mygol.es/tournaments/754/matches/48480"
+}

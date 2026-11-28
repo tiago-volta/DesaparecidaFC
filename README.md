@@ -35,7 +35,7 @@ DesaparecidaFC/
 
 ## Plantel 2025/2026
 
-Fonte única: `data/plantel-2025-2026.json` (14 jogadores).
+Fonte única: `data/plantel-2025-2026.json` (15 jogadores).
 
 O preview app carrega este ficheiro automaticamente. Na story de convocados, clica **Plantel completo** e apaga quem não joga.
 
