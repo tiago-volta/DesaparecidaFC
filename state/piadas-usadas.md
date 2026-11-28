@@ -1,0 +1,11 @@
+# Piadas já usadas nas legendas (não repetir)
+
+Formato por linha: data · tipo · adversário · piada. A rotina acrescenta uma linha depois de cada post publicado.
+Sementes retiradas do histórico dos prompts originais e de /workspace/claude-migration-5/desaparecida.md (secção 3):
+
+- 2026-11-01 · resultado · (jogo em que o #11 Rafael Silva marcou) · piada da "vela/milagre" para o #11 (não reutilizar)
+- 2026-11-09 · resultado · Maestros F.C. · "vieram distribuir fruta / sete no saco / viemos jogar à bola"
+- 2026-11-14 · next match J6 · Mar e Pinhal FC · "o 11 não joga, as bancadas do Quartel estão a salvo"
+- 2026-11-16 · resultado J6 · Mar e Pinhal FC · piada do #4 (o Tiago) a marcar pela primeira vez ("depois de não sei quantos jogos…")
+- 2026-11-21 · next match J7 · Fino FC · "No Porto, um fino pede-se ao balcão… os tremoços levamos nós"
+- Expressão reprovada pelo Tiago (não usar): "sumir a meio do guião"
