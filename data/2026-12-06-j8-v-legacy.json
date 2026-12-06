@@ -1,0 +1,38 @@
+{
+  "tipo": "jogo",
+  "competicao": "ProLiga Porto",
+  "jornada": "Jornada 8",
+  "epoca": "2026/2027",
+  "data": "2026-12-06",
+  "dia": "Domingo",
+  "hora": "19:30",
+  "local": "CMFD Rui Jorge",
+  "casa": "n/d (o mygol indica que jogámos fora)",
+  "adversario": "V Legacy",
+  "adversarioSlug": "v-legacy",
+  "foto_dia_de_jogo": "assets/photos/equipa-huddle.jpeg",
+  "convocados": null,
+  "fonte": "output/feed/2026-12-05-next-match-j8-v-legacy.jpg (post next match)",
+  "_suposicoes": [
+    "competicao: assumida ProLiga Porto (Série 1) pela memória do projeto; o post next match só mostra o logo APMF",
+    "casa/fora: n/d, o post não diz quem joga em casa",
+    "convocados: n/d, por confirmar"
+  ],
+  "resultado": {
+    "desfecho": "vitória",
+    "golos_dfc": "n/d",
+    "golos_adv": "n/d",
+    "marcadores": "n/d",
+    "_nota": "O Tiago só disse que ganhámos. Resultado e marcadores vêm do mygol; não inventar."
+  },
+  "fotos_jogo": {
+    "usar_no_post": false,
+    "_nota": "O Tiago tirou 5 fotos neste jogo mas não as quer nos posts (não estão boas). Ficam na Drive do clube, fora do repo. Usar as fotos habituais de assets/photos."
+  },
+  "notas_legenda": [
+    "Fomos a primeira equipa a ganhar ao V Legacy no campeonato, até agora (dito pelo Tiago a 06/12).",
+    "O V Legacy teve dois vermelhos retirados sem nenhuma explicação.",
+    "No fim do jogo estiveram 10 minutos a reclamar com o árbitro."
+  ],
+  "notas_legenda_regras": "Do Tiago, para a legenda do resultado: usar como fizer mais sentido. Tom leve e trocista, nunca maldoso com o adversário nem com o árbitro (regra da voz). Não acrescentar factos que não estejam aqui ou no mygol."
+}
