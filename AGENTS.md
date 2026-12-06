@@ -4,7 +4,7 @@
 
 - Clube: Desaparecida FC
 - Instagram: @desaparecidafc
-- Época: 2025/2026
+- Época: 2026/2027
 - Design system: **`DESIGN.md`** (tokens, tipografia, do's/don'ts)
 - Cores: verde-marca `#0a4d28`, verde-kit `#046A38`, branco, preto, off-white `#f4f3ee` (`config/brand.json`)
 
@@ -28,7 +28,7 @@ Liga de inverno: `beltic-futebol-clube`, `fc-duas-ilhas`, `fino-fc`, `gdcs-santo
 
 ## Plantel
 
-Fonte: `data/plantel-2025-2026.json`
+Fonte: `data/plantel-2026-2027.json`
 
 Afonso usa o #16 (antes #67). Não alterar números em conteúdos já publicados.
 

@@ -1,7 +1,7 @@
 {
   "club": "Desaparecida FC",
   "instagram": "@desaparecidafc",
-  "epoca": "2025/2026",
+  "epoca": "2026/2027",
   "designSystem": "DESIGN.md",
   "colors": {
     "canvas": "#f4f3ee",
@@ -24,7 +24,7 @@
     }
   },
   "data": {
-    "plantel": "data/plantel-2025-2026.json"
+    "plantel": "data/plantel-2026-2027.json"
   },
   "formats": {
     "feed": { "width": 1080, "height": 1350 },

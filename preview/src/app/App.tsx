@@ -26,7 +26,7 @@ import fotoAcaoFerro from "@assets/photos/acao-ferro.png";
 import fotoBancoJogo from "@assets/photos/banco-jogo.png";
 import fotoPlantelBaliza from "@assets/photos/plantel-baliza.png";
 import fotoTiago from "@assets/plantel-anuncio/photos/4-tiago.png";
-import plantel from "@data/plantel-2025-2026.json";
+import plantel from "@data/plantel-2026-2027.json";
 import classificacaoExemplo from "@data/exemplo-classificacao-grupo-b.json";
 import ligaInvernoExemplo from "@data/exemplo-liga-inverno.json";
 import tacaExemplo from "@data/exemplo-taca-apmf.json";

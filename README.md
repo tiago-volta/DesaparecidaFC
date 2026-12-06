@@ -21,7 +21,7 @@ DesaparecidaFC/
 │   ├── brand.json               cores canónicas (espelhadas em kit-tokens.ts)
 │   └── post-types.json
 ├── data/
-│   ├── plantel-2025-2026.json   plantel completo da época
+│   ├── plantel-2026-2027.json   plantel completo da época
 │   └── exemplo-*.json           exemplos de jogos / convocados
 ├── output/
 │   ├── feed/
@@ -33,9 +33,9 @@ DesaparecidaFC/
     └── captions.json
 ```
 
-## Plantel 2025/2026
+## Plantel 2026/2027
 
-Fonte única: `data/plantel-2025-2026.json` (15 jogadores).
+Fonte única: `data/plantel-2026-2027.json` (17 jogadores; número do Lucena n/d). O de 2025/26 fica como histórico.
 
 O preview app carrega este ficheiro automaticamente. Na story de convocados, clica **Plantel completo** e apaga quem não joga.
 
