@@ -20,10 +20,22 @@
   ],
   "resultado": {
     "desfecho": "vitória",
-    "golos_dfc": "n/d",
-    "golos_adv": "n/d",
-    "marcadores": "n/d",
-    "_nota": "O Tiago só disse que ganhámos. Resultado e marcadores vêm do mygol; não inventar."
+    "golos_dfc": 2,
+    "golos_adv": 0,
+    "casa": "V Legacy",
+    "marcadores": [
+      {
+        "jogador": "Nuno",
+        "numero": 80,
+        "minuto": 33
+      },
+      {
+        "jogador": "Regalado",
+        "numero": 88,
+        "minuto": 45
+      }
+    ],
+    "fonte": "https://apminifootball.mygol.es/api/matches/48508"
   },
   "fotos_jogo": {
     "usar_no_post": false,
@@ -34,5 +46,12 @@
     "O V Legacy teve dois vermelhos retirados sem nenhuma explicação.",
     "No fim do jogo estiveram 10 minutos a reclamar com o árbitro."
   ],
-  "notas_legenda_regras": "Do Tiago, para a legenda do resultado: usar como fizer mais sentido. Tom leve e trocista, nunca maldoso com o adversário nem com o árbitro (regra da voz). Não acrescentar factos que não estejam aqui ou no mygol."
+  "notas_legenda_regras": "Do Tiago, para a legenda do resultado: usar como fizer mais sentido. Tom leve e trocista, nunca maldoso com o adversário nem com o árbitro (regra da voz). Não acrescentar factos que não estejam aqui ou no mygol.",
+  "post_resultado": {
+    "aprovado_por_tiago": "2026-12-07",
+    "foto": "assets/fotos/2026-11-29/IMG_8046.jpg",
+    "foto_como_usar": "Tab RESULTADO, botão «Carregar foto do jogo…» (file chooser) com este ficheiro. Não usar os botões de fotos fixas.",
+    "marcadores_grafico": "80 NUNO 1\n88 REGALADO 1",
+    "legenda_aprovada": "2-0 vs V Legacy\n\nNuno 33’ · Regalado 45’\n\nNinguém lhes tinha ganho. Até hoje. 2 vermelhos perdoados e 10 min de conversa com o árbitro não mudaram o resultado. 💚🖤\n\n#rassadesaparecida #Proliga #MiniFootball #Porto"
+  }
 }

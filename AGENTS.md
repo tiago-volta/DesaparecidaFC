@@ -76,6 +76,7 @@ Fotos do anúncio plantel: `assets/plantel-anuncio/photos/{numero}-{slug}.jpg`
 - Skill: `.cursor/skills/desaparecida-captions`
 - Não usar tom Canva (“Todos juntos”, “Força Desaparecida”, headers com emoji)
 - **Notas do Tiago para o jogo:** antes de escrever a legenda de resultado ou de golos, procura em `data/` o JSON desse jogo (`data/AAAA-MM-DD-<jornada>-<adversario>.json`). Se tiver `notas_legenda`, são factos dados pelo Tiago: usa-os na legenda como fizer mais sentido (tom leve, nunca maldoso com o adversário nem com o árbitro) e não acrescentes factos que não estejam lá nem no mygol. Se `fotos_jogo.usar_no_post` for `false`, não uses fotos desse jogo; usa as de `assets/photos`.
+- **Post de resultado aprovado pelo Tiago:** se o JSON do jogo em `data/` tiver `post_resultado`, usa a foto de `post_resultado.foto` (botão «Carregar foto do jogo…» na tab RESULTADO) e publica com `post_resultado.legenda_aprovada` tal e qual, sem reescrever. Confirma o resultado e os marcadores no mygol; se não baterem certo com a legenda, não publiques e diz porquê.
 
 ## Workflow
 
