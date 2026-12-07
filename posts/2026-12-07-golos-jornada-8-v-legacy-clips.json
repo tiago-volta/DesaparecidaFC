@@ -8,7 +8,30 @@
   "source_video": "https://sport.video/viewing-api/games/208870/",
   "created_at": "2026-12-07T21:38:09+00:00",
   "clips": [
-    {"order": 1, "scorer": "Nuno", "numero": 80, "minute": 33, "file": "posts/clips/2026-12-07-golos-jornada-8-v-legacy/01-nuno-33min.mp4", "highlight_id": 953778281, "video_clock": "33:1x", "score_after": "0-1"},
-    {"order": 2, "scorer": "Regalado", "numero": 88, "minute": 45, "file": "posts/clips/2026-12-07-golos-jornada-8-v-legacy/02-regalado-45min.mp4", "highlight_id": 953778419, "video_clock": "46:4x", "score_after": "0-2"}
+    {
+      "order": 1,
+      "scorer": "Nuno",
+      "numero": 80,
+      "minute": 33,
+      "file": "posts/clips/2026-12-07-golos-jornada-8-v-legacy/01-nuno-33min.mp4",
+      "highlight_id": 953778281,
+      "video_clock": "33:1x",
+      "score_after": "0-1",
+      "media_id": "17981168532156672",
+      "creation_id": "17981004078169564",
+      "permalink": "https://www.instagram.com/stories/desaparecidafc/4047163510965526894",
+      "published_at": "2026-12-07T21:39:02+0000",
+      "media_product_type": "STORY"
+    },
+    {
+      "order": 2,
+      "scorer": "Regalado",
+      "numero": 88,
+      "minute": 45,
+      "file": "posts/clips/2026-12-07-golos-jornada-8-v-legacy/02-regalado-45min.mp4",
+      "highlight_id": 953778419,
+      "video_clock": "46:4x",
+      "score_after": "0-2"
+    }
   ]
 }
