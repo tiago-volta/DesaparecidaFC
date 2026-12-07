@@ -1,0 +1,11 @@
+{
+  "type": "story_golos_jornada",
+  "competition": "1ª Ép. ProLiga Porto · Série 1",
+  "jornada": "Jornada 8",
+  "opponent": "V Legacy",
+  "score": "V Legacy 0-2 Desaparecida FC",
+  "scorers": ["Nuno 33'", "Regalado 45'"],
+  "source": "https://apminifootball.mygol.es/api/matches/48508",
+  "photo_used": "assets/photos/acao-ferro.png",
+  "created_at": "2026-12-07T21:35:27+00:00"
+}
