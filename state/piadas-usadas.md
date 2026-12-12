@@ -10,3 +10,4 @@ Sementes retiradas do histórico dos prompts originais e de /workspace/claude-mi
 - 2026-11-21 · next match J7 · Fino FC · "No Porto, um fino pede-se ao balcão… os tremoços levamos nós"
 - Expressão reprovada pelo Tiago (não usar): "sumir a meio do guião"
 - 2026-12-07 · resultado J8 · V Legacy · "Ninguém lhes tinha ganho. Até hoje." + 2 vermelhos perdoados e 10 min de conversa com o árbitro (legenda aprovada pelo Tiago)
+- 2026-12-12 · next match J9 · G.D.C.S. Santo Eugénio · "Dois Santo Eugénios na mesma série. Ao primeiro já ganhámos no Quartel, amanhã toca ao segundo."
