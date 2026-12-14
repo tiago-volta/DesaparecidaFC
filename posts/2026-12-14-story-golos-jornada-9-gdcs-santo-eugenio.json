@@ -1,0 +1,19 @@
+{
+  "type": "story_golos",
+  "competition": "Superliga 7 · Proliga Porto",
+  "jornada": "Jornada 9",
+  "opponent": "G.D.C.S. Santo Eugénio",
+  "score": "Desaparecida FC 7-10 G.D.C.S. Santo Eugénio",
+  "scorers": [
+    "Nuno 16'",
+    "Afonso 17'",
+    "Afonso 35'",
+    "David 39' (pen.)",
+    "Autogolo (Braima Trawale) 43'",
+    "Moutinho 45'",
+    "Moutinho 46'"
+  ],
+  "source": "https://apminifootball.mygol.es/api/matches/48513 + https://sport.video/viewing-api/games/209336/ + confirmação Tiago",
+  "photo_used": "drive:80 - Nuno/IMG_8140.HEIC",
+  "created_at": "2026-12-14T20:35:00+00:00"
+}
