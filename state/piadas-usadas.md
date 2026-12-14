@@ -11,3 +11,4 @@ Sementes retiradas do histórico dos prompts originais e de /workspace/claude-mi
 - Expressão reprovada pelo Tiago (não usar): "sumir a meio do guião"
 - 2026-12-07 · resultado J8 · V Legacy · "Ninguém lhes tinha ganho. Até hoje." + 2 vermelhos perdoados e 10 min de conversa com o árbitro (legenda aprovada pelo Tiago)
 - 2026-12-12 · next match J9 · G.D.C.S. Santo Eugénio · "Dois Santo Eugénios na mesma série. Ao primeiro já ganhámos no Quartel, amanhã toca ao segundo."
+- 2026-12-14 · resultado J9 · G.D.C.S. Santo Eugénio · "10 golos sofridos em campo e 10 comentários em uma hora de quem estava de F5 no mygol" + "desaparecemos mesmo na 2.ª parte" + "núcleo oficial de fãs / boa sorte na fase final" (legenda aprovada pelo Tiago)
