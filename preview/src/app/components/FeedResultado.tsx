@@ -200,7 +200,7 @@ export function FeedResultado({
                   whiteSpace: "nowrap",
                 }}
               >
-                {m.numero} {m.nome}
+                {m.numero ? `${m.numero} ${m.nome}` : m.nome}
               </span>
             </div>
           ))
@@ -217,19 +217,27 @@ export function parseMarcadores(raw: string): Marcador[] {
     .filter(Boolean)
     .map((line) => {
       const match = line.match(/^(\d+)\s+(.+?)(?:\s+[x×]\s*(\d+)|\s+(\d+))?$/i);
-      if (!match) {
-        const parts = line.split(/\s+/);
+      if (match) {
+        const golos = Number(match[3] || match[4] || 1);
         return {
-          numero: parts[0] || "",
-          nome: parts.slice(1).join(" "),
-          golos: 1,
+          numero: match[1],
+          nome: match[2].trim(),
+          golos: golos > 0 ? golos : 1,
         };
       }
-      const golos = Number(match[3] || match[4] || 1);
+      const noNumMatch = line.match(/^(.+?)(?:\s+[x×]\s*(\d+)|\s+(\d+))$/i);
+      if (noNumMatch) {
+        const golos = Number(noNumMatch[2] || noNumMatch[3] || 1);
+        return {
+          numero: "",
+          nome: noNumMatch[1].trim(),
+          golos: golos > 0 ? golos : 1,
+        };
+      }
       return {
-        numero: match[1],
-        nome: match[2].trim(),
-        golos: golos > 0 ? golos : 1,
+        numero: "",
+        nome: line,
+        golos: 1,
       };
     });
 }
