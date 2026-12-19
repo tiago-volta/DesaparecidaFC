@@ -1,0 +1,143 @@
+{
+  "grupo": "Proliga Porto · Série 1",
+  "jornada": "JORNADA 9 · FINAL",
+  "epoca": "2026/2027",
+  "legenda": [
+    { "label": "Apuramento Campeão", "tipo": "qualify" }
+  ],
+  "equipas": [
+    {
+      "posicao": 1,
+      "nome": "V Legacy",
+      "slug": "v-legacy",
+      "pts": 24,
+      "pj": 9,
+      "v": 8,
+      "e": 0,
+      "d": 1,
+      "gm": 41,
+      "gc": 23,
+      "form": ["V", "V", "V", "D", "V"],
+      "zona": "qualify"
+    },
+    {
+      "posicao": 2,
+      "nome": "FC Duas Ilhas",
+      "slug": "fc-duas-ilhas",
+      "pts": 19,
+      "pj": 9,
+      "v": 6,
+      "e": 1,
+      "d": 2,
+      "gm": 36,
+      "gc": 24,
+      "form": ["D", "V", "V", "V", "D"],
+      "zona": "qualify"
+    },
+    {
+      "posicao": 3,
+      "nome": "G.D.C.S. Santo Eugénio",
+      "slug": "gdcs-santo-eugenio",
+      "pts": 18,
+      "pj": 9,
+      "v": 6,
+      "e": 0,
+      "d": 3,
+      "gm": 58,
+      "gc": 34,
+      "form": ["V", "D", "D", "V", "V"]
+    },
+    {
+      "posicao": 4,
+      "nome": "Desaparecida FC",
+      "slug": "desaparecida-fc",
+      "pts": 18,
+      "pj": 9,
+      "v": 6,
+      "e": 0,
+      "d": 3,
+      "gm": 37,
+      "gc": 31,
+      "form": ["V", "V", "V", "V", "D"],
+      "destaque": true
+    },
+    {
+      "posicao": 5,
+      "nome": "Maestros F.C.",
+      "slug": "maestros-fc-clean",
+      "pts": 15,
+      "pj": 9,
+      "v": 5,
+      "e": 0,
+      "d": 4,
+      "gm": 27,
+      "gc": 25,
+      "form": ["V", "V", "V", "V", "D"]
+    },
+    {
+      "posicao": 6,
+      "nome": "Rodelo FC",
+      "slug": "rodolelo-fc",
+      "pts": 14,
+      "pj": 9,
+      "v": 4,
+      "e": 2,
+      "d": 3,
+      "gm": 24,
+      "gc": 20,
+      "form": ["D", "D", "V", "D", "V"]
+    },
+    {
+      "posicao": 7,
+      "nome": "Fino FC",
+      "slug": "fino-fc",
+      "pts": 12,
+      "pj": 9,
+      "v": 4,
+      "e": 0,
+      "d": 5,
+      "gm": 26,
+      "gc": 30,
+      "form": ["D", "V", "D", "D", "V"]
+    },
+    {
+      "posicao": 8,
+      "nome": "Santo Eugénio FC",
+      "slug": "santo-eugenio-fc",
+      "pts": 6,
+      "pj": 9,
+      "v": 2,
+      "e": 0,
+      "d": 7,
+      "gm": 29,
+      "gc": 41,
+      "form": ["D", "D", "D", "V", "V"]
+    },
+    {
+      "posicao": 9,
+      "nome": "Mar e Pinhal FC",
+      "slug": "mar-e-pinhal-fc",
+      "pts": 4,
+      "pj": 9,
+      "v": 1,
+      "e": 1,
+      "d": 7,
+      "gm": 21,
+      "gc": 50,
+      "form": ["V", "D", "D", "D", "D"]
+    },
+    {
+      "posicao": 10,
+      "nome": "Beltic Futebol Clube",
+      "slug": "beltic-futebol-clube",
+      "pts": 3,
+      "pj": 9,
+      "v": 1,
+      "e": 0,
+      "d": 8,
+      "gm": 25,
+      "gc": 46,
+      "form": ["D", "D", "D", "D", "D"]
+    }
+  ]
+}
