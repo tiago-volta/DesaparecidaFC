@@ -13,3 +13,4 @@ Sementes retiradas do histórico dos prompts originais e de /workspace/claude-mi
 - 2026-12-12 · next match J9 · G.D.C.S. Santo Eugénio · "Dois Santo Eugénios na mesma série. Ao primeiro já ganhámos no Quartel, amanhã toca ao segundo."
 - 2026-12-14 · resultado J9 · G.D.C.S. Santo Eugénio · "10 golos sofridos em campo e 10 comentários em uma hora de quem estava de F5 no mygol" + "desaparecemos mesmo na 2.ª parte" + "núcleo oficial de fãs / boa sorte na fase final" (legenda aprovada pelo Tiago)
 - 2026-12-19 · next match Oitavos Taça Sevens · Athletic Zinde 1990 · "a cinco dias do Natal: quem quiser oferecer prendas que espere pela consoada" + "sem Porto, Benfica nem Sporting este domingo, o cartaz principal é em Pedrouços"
+- 2026-12-19 · classificação final 1.ª fase ProLiga · "Começámos com 2 derrotas, engatámos 8 vitórias seguidas (6 na liga e 2 na Taça) e mandámos tudo ao ar no último jogo" + "dois meses sem perder para deitar a casa abaixo em 50 minutos"
