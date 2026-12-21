@@ -1,0 +1,42 @@
+{
+  "type": "story_golos_clips",
+  "competition": "Taça Sevens Porto",
+  "jornada": "Oitavos de Final",
+  "opponent": "Athletic Zinde 1990",
+  "score": "Athletic Zinde 1990 6-2 Desaparecida FC",
+  "source_mygol": "https://apminifootball.mygol.es/api/matches/50648",
+  "source_video": "https://sport.video/viewing-api/games/209897/",
+  "staging_branch": "clips-tmp-2026-12-21-oitavos-athletic-zinde-1990",
+  "created_at": "2026-12-21T21:36:23.517314+00:00",
+  "clips": [
+    {
+      "order": 1,
+      "scorer": "Regalado",
+      "numero": 88,
+      "minute": 23,
+      "file": "01-regalado-23min.mp4",
+      "highlight_id": 953798092,
+      "video_clock": "23:09",
+      "score_after": "0-1",
+      "staging_branch": "clips-tmp-2026-12-21-oitavos-athletic-zinde-1990",
+      "staging_url": "https://raw.githubusercontent.com/tiago-volta/DesaparecidaFC/clips-tmp-2026-12-21-oitavos-athletic-zinde-1990/01-regalado-23min.mp4",
+      "creation_id": "17982888891169564",
+      "media_id": "18141562484301319",
+      "permalink": "https://www.instagram.com/stories/desaparecidafc/4057309370097455778",
+      "published_at": "2026-12-21T21:37:02+0000",
+      "media_product_type": "STORY"
+    },
+    {
+      "order": 2,
+      "scorer": "David",
+      "numero": 17,
+      "minute": 46,
+      "file": "02-david-46min.mp4",
+      "highlight_id": 953798356,
+      "video_clock": "47:58",
+      "score_after": "6-2",
+      "staging_branch": "clips-tmp-2026-12-21-oitavos-athletic-zinde-1990",
+      "staging_url": "https://raw.githubusercontent.com/tiago-volta/DesaparecidaFC/clips-tmp-2026-12-21-oitavos-athletic-zinde-1990/02-david-46min.mp4"
+    }
+  ]
+}
