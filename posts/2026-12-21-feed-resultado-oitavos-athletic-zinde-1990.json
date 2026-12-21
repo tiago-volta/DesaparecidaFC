@@ -1,0 +1,17 @@
+{
+  "type": "resultado",
+  "competition": "Taça Sevens Porto",
+  "jornada": "Oitavos de Final",
+  "opponent": "Athletic Zinde 1990",
+  "score": "Athletic Zinde 1990 6-2 Desaparecida FC",
+  "scorers": [
+    "Regalado 23'",
+    "David 46'"
+  ],
+  "source": "https://apminifootball.mygol.es/api/matches/50648 + https://sport.video/viewing-api/games/209897/",
+  "template": "FeedEliminadosTaca",
+  "image_file": "posts/2026-12-21-feed-resultado-oitavos-athletic-zinde-1990.jpg",
+  "photo_used": null,
+  "caption": "No sábado dissemos que ainda havia Taça para compensar. Não compensou: 2-6 contra o Athletic Zinde 1990 em Pedrouços.\n\nRegalado 23’ · David 46’\n\nFomos 9 contra 16, chegámos ao intervalo 1-1 e depois levámos cinco em doze minutos. Pelo menos já podemos comer rabanadas descansados até à Liga de Inverno em janeiro. 💚🖤\n\n#rassadesaparecida #contratudoecontratodos #TaçaSevensPorto #Porto",
+  "created_at": "2026-12-21T12:35:00+00:00"
+}
